@@ -1,0 +1,57 @@
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec;
+  --crit:#c4320a; --high:#dc6803; --med:#1570ef; --low:#667085; --ok:#067647; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Noto Sans Devanagari", sans-serif; }
+a { color:var(--med); }
+.wrap { max-width:960px; margin:0 auto; padding:16px; }
+.top h1 { margin:8px 0 4px; font-size:1.6rem; }
+.muted { color:var(--muted); font-size:.9rem; }
+.warn { color:var(--crit); }
+.sos { font-size:1.2rem; font-weight:600; }
+.wa { display:inline-block; background:#25d366; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:600; }
+.card, .case { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+.card h2 { margin:0 0 6px; font-size:1.2rem; } .card h3 { margin:10px 0 4px; font-size:1rem; }
+.list { list-style:none; padding:0; margin:0; }
+.list li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); }
+.list li:last-child { border:0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.chips a { padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; text-decoration:none; color:var(--ink); }
+.chips a.on { background:var(--ink); color:#fff; }
+.chips.small a { font-size:.85rem; padding:4px 10px; }
+.case { border-left:6px solid var(--low); }
+.case.u-Critical { border-left-color:var(--crit); } .case.u-High { border-left-color:var(--high); } .case.u-Medium { border-left-color:var(--med); }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.badge { color:#fff; border-radius:6px; padding:2px 8px; font-size:.8rem; font-weight:600; background:var(--low); }
+.badge.u-Critical { background:var(--crit); } .badge.u-High { background:var(--high); } .badge.u-Medium { background:var(--med); }
+.late { color:var(--crit); font-weight:600; font-size:.85rem; }
+.status { margin-left:auto; font-weight:600; }
+.who { margin:6px 0; font-size:.95rem; } .msg { white-space:pre-wrap; margin:6px 0; }
+.form { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:10px 0; }
+.form label { display:flex; flex-direction:column; font-size:.85rem; gap:4px; }
+.form .wide { grid-column:1 / -1; }
+.form input, .form select, .form textarea { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+.form button { grid-column:1 / -1; justify-self:start; background:var(--ink); color:#fff; border:0; border-radius:6px; padding:8px 18px; font:inherit; cursor:pointer; }
+.history { font-size:.85rem; padding-left:18px; }
+.empty { color:var(--muted); padding:30px 0; text-align:center; }
+footer { margin:24px 0; }
+@media (max-width:640px) { .form { grid-template-columns:1fr; } .status { margin-left:0; } }
+.narrow { max-width:640px; }
+.stack { display:flex; flex-direction:column; gap:12px; margin-top:10px; }
+.stack label { display:flex; flex-direction:column; gap:4px; font-size:.95rem; }
+.stack input, .stack select, .stack textarea, .search input { font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
+.stack button, .search button { background:var(--ink); color:#fff; border:0; border-radius:8px; padding:12px 18px; font:inherit; font-weight:600; cursor:pointer; }
+label.check { flex-direction:row !important; align-items:flex-start; gap:8px !important; font-size:.9rem; }
+.error { background:#fef3f2; color:var(--crit); padding:10px 12px; border-radius:8px; }
+.ok { background:#ecfdf3; color:var(--ok); padding:10px 12px; border-radius:8px; }
+button.link { background:none; border:0; color:var(--med); cursor:pointer; font:inherit; }
+.search { display:flex; gap:8px; margin:10px 0; } .search input { flex:1; }
+.police { background:#f0f5ff; padding:8px 10px; border-radius:8px; font-size:.92rem; }
+.fwd { color:var(--ok); font-weight:600; font-size:.85rem; }
+.updates { background:#f9fafb; border-radius:8px; padding:8px 8px 8px 24px; font-size:.92rem; }
+.table { width:100%; border-collapse:collapse; background:#fff; } .table th, .table td { text-align:left; padding:8px; border-bottom:1px solid var(--line); font-size:.92rem; }
+.sitenav { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; background:var(--ink); padding:8px; }
+.sitenav a { color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:600; font-size:.95rem; }
+.sitenav a:hover { background:rgba(255,255,255,.15); }
+.scheme h2 { margin:0; font-size:1.15rem; } .scheme p { margin:8px 0; }
+.tag { margin-left:auto; font-size:.8rem; font-weight:600; padding:2px 8px; border-radius:6px; background:#eef4ff; color:var(--med); white-space:nowrap; }
+.tag.Jharkhand { background:#ecfdf3; color:var(--ok); }

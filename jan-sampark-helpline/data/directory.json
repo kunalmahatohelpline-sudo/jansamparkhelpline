@@ -1,0 +1,661 @@
+{
+  "_about": "Area-wise contacts for East Singhbhum. Sources: East Singhbhum district telephone directory https://jamshedpur.nic.in/?p=2780 and district police list https://jamshedpur.nic.in/police/ (both official NIC pages, read 17 Dec 2026, page date not shown). Officer mobiles change with transfers: call-check every number before launch and every 3 months. 'verify: true' marks entries where the number or the block mapping still needs a check. Police emails are from the same official police page.",
+  "lastChecked": "2026-12-17",
+  "statewide": [
+    {
+      "en": "Emergency (police, fire, ambulance)",
+      "hi": "आपातकाल (पुलिस, फायर, एम्बुलेंस)",
+      "phone": "112"
+    },
+    {
+      "en": "Ambulance",
+      "hi": "एम्बुलेंस",
+      "phone": "108"
+    },
+    {
+      "en": "Women helpline",
+      "hi": "महिला हेल्पलाइन",
+      "phone": "181"
+    },
+    {
+      "en": "Child helpline",
+      "hi": "चाइल्ड हेल्पलाइन",
+      "phone": "1098"
+    },
+    {
+      "en": "Cyber fraud",
+      "hi": "साइबर ठगी",
+      "phone": "1930"
+    },
+    {
+      "en": "Fire",
+      "hi": "फायर ब्रिगेड",
+      "phone": "101"
+    },
+    {
+      "en": "Senior citizen helpline",
+      "hi": "वरिष्ठ नागरिक हेल्पलाइन",
+      "phone": "14567"
+    },
+    {
+      "en": "Mental health (Tele MANAS)",
+      "hi": "मानसिक स्वास्थ्य (टेली मानस)",
+      "phone": "14416"
+    },
+    {
+      "en": "District Fire Officer, Golmuri",
+      "hi": "जिला अग्निशमन पदाधिकारी, गोलमुरी",
+      "phone": "9939794011"
+    },
+    {
+      "en": "Deputy Commissioner office",
+      "hi": "उपायुक्त कार्यालय",
+      "phone": "0657-2431002"
+    },
+    {
+      "en": "SSP office",
+      "hi": "एसएसपी कार्यालय",
+      "phone": "0657-2431006"
+    },
+    {
+      "en": "Civil Surgeon (health)",
+      "hi": "सिविल सर्जन (स्वास्थ्य)",
+      "phone": "9431055503"
+    },
+    {
+      "en": "MGM Hospital Superintendent",
+      "hi": "एमजीएम अस्पताल अधीक्षक",
+      "phone": "9431340596"
+    },
+    {
+      "en": "Sadar Hospital Dy. Superintendent",
+      "hi": "सदर अस्पताल उपाधीक्षक",
+      "phone": "9431362705"
+    },
+    {
+      "en": "Supply / ration (DSO)",
+      "hi": "आपूर्ति / राशन (DSO)",
+      "phone": "7783034211"
+    },
+    {
+      "en": "Social security / pension (ADSS)",
+      "hi": "सामाजिक सुरक्षा / पेंशन",
+      "phone": "7484893502"
+    }
+  ],
+  "areas": [
+    {
+      "id": "jamshedpur",
+      "en": "Jamshedpur city (Golmuri-cum-Jugsalai)",
+      "hi": "जमशेदपुर शहर (गोलमुरी-सह-जुगसलाई)",
+      "aliases": [
+        "jamshedpur",
+        "jsr",
+        "tatanagar",
+        "golmuri",
+        "jugsalai",
+        "mango",
+        "sakchi",
+        "bistupur",
+        "kadma",
+        "sonari",
+        "telco",
+        "sidhgora",
+        "baridih",
+        "birsanagar",
+        "govindpur",
+        "parsudih",
+        "bagbera",
+        "sundarnagar",
+        "olidih",
+        "azadnagar",
+        "sitaramdera",
+        "burmamines",
+        "mgm",
+        "जमशेदपुर",
+        "मानगो",
+        "साकची",
+        "बिष्टुपुर",
+        "गोलमुरी",
+        "जुगसलाई"
+      ],
+      "police": [
+        {
+          "name": "Sakchi PS",
+          "phone": "9431706491",
+          "email": "jsrps-sakchi@jhpolice.gov.in"
+        },
+        {
+          "name": "Bistupur PS",
+          "phone": "9431706497",
+          "email": "jsrps-bistupur@jhpolice.gov.in"
+        },
+        {
+          "name": "Jugsalai PS",
+          "phone": "9431706495",
+          "email": "jsrps-jugsalai@jhpolice.gov.in"
+        },
+        {
+          "name": "Mango PS",
+          "phone": "9431706488",
+          "email": "jsrps-mango@jhpolice.gov.in"
+        },
+        {
+          "name": "Kadma PS",
+          "phone": "9431706490",
+          "email": "jsrps-kadma@jhpolice.gov.in"
+        },
+        {
+          "name": "Sonari PS",
+          "phone": "9431706507",
+          "email": "jsrps-sonari@jhpolice.gov.in"
+        },
+        {
+          "name": "Sitaramdera PS",
+          "phone": "9431706509",
+          "email": "jsrps-sitaramdera@jhpolice.gov.in"
+        },
+        {
+          "name": "Golmuri PS",
+          "phone": "9431706494",
+          "email": "jsrps-golmuri@jhpolice.gov.in"
+        },
+        {
+          "name": "Telco PS",
+          "phone": "9431706493",
+          "email": "jsrps-telco@jhpolice.gov.in"
+        },
+        {
+          "name": "Sidhgora PS",
+          "phone": "9431706492",
+          "email": "jsrps-sidgora@jhpolice.gov.in"
+        },
+        {
+          "name": "Birsanagar PS",
+          "phone": "9431706512",
+          "email": "jsrps-birsanagar@jhpolice.gov.in"
+        },
+        {
+          "name": "Govindpur PS",
+          "phone": "9431706511",
+          "email": "jsrps-govindpur@jhpolice.gov.in"
+        },
+        {
+          "name": "Burmamines PS",
+          "phone": "9431706513",
+          "email": "jsrps-burmamines@jhpolice.gov.in"
+        },
+        {
+          "name": "MGM PS",
+          "phone": "9431706489",
+          "email": "jsrps-mgm@jhpolice.gov.in"
+        },
+        {
+          "name": "Bagbera PS",
+          "phone": "9431706496",
+          "email": "jsrps-bagbera@jhpolice.gov.in"
+        },
+        {
+          "name": "Parsudih PS",
+          "phone": "9431706515",
+          "email": "jsrps-parsudih@jhpolice.gov.in"
+        },
+        {
+          "name": "Sundarnagar PS",
+          "phone": "9431706516",
+          "email": "jsrps-sundernagar@jhpolice.gov.in"
+        },
+        {
+          "name": "Azadnagar PS",
+          "phone": "9431706502",
+          "email": "jsrps-azadnagar@jhpolice.gov.in"
+        },
+        {
+          "name": "Olidih PS",
+          "phone": "9431706501"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Jamshedpur",
+          "phone": "9971289957"
+        },
+        {
+          "role": "CO Jamshedpur",
+          "phone": "9430144892"
+        },
+        {
+          "role": "CO Mango",
+          "phone": "8789566643"
+        },
+        {
+          "role": "SDO Dhalbhum",
+          "phone": "9431117832"
+        },
+        {
+          "role": "CDPO Jamshedpur Sadar (Anganwadi)",
+          "phone": "7484893502"
+        },
+        {
+          "role": "CDPO Golmuri-cum-Jugsalai (Anganwadi)",
+          "phone": "9430144892"
+        },
+        {
+          "role": "JNAC (civic issues)",
+          "phone": "9431725252"
+        },
+        {
+          "role": "Mango Municipal Corporation",
+          "phone": "9263532141"
+        },
+        {
+          "role": "Jugsalai Municipality",
+          "phone": "8287999667"
+        },
+        {
+          "role": "Electricity (JBVNL Jamshedpur division)",
+          "phone": "9431135915"
+        }
+      ],
+      "health": [
+        {
+          "role": "MGM Hospital Superintendent",
+          "phone": "9431340596"
+        },
+        {
+          "role": "Sadar Hospital Dy. Superintendent",
+          "phone": "9431362705"
+        },
+        {
+          "role": "MOIC Golmuri-cum-Jugsalai",
+          "phone": "8409373477"
+        }
+      ]
+    },
+    {
+      "id": "potka",
+      "en": "Potka",
+      "hi": "पोटका",
+      "aliases": [
+        "potka",
+        "haldipokhar",
+        "kowali",
+        "kawali",
+        "पोटका"
+      ],
+      "police": [
+        {
+          "name": "Potka PS",
+          "phone": "9431706525",
+          "email": "jsrps-potka@jhpolice.gov.in"
+        },
+        {
+          "name": "Kowali PS",
+          "phone": "943120269",
+          "verify": true,
+          "note": "number on official page has only 9 digits",
+          "email": "jsrps-kowali@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Potka",
+          "phone": "6201507191"
+        },
+        {
+          "role": "CO Potka",
+          "phone": "6201517767"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Potka",
+          "phone": "9939338681"
+        }
+      ]
+    },
+    {
+      "id": "patamda",
+      "en": "Patamda",
+      "hi": "पटमदा",
+      "aliases": [
+        "patamda",
+        "kamalpur",
+        "पटमदा",
+        "कमलपुर"
+      ],
+      "police": [
+        {
+          "name": "Patamda PS",
+          "phone": "9431706504",
+          "email": "jsrps-patamda@jhpolice.gov.in"
+        },
+        {
+          "name": "Kamalpur PS",
+          "phone": "9431706505",
+          "verify": true,
+          "note": "block mapping to confirm",
+          "email": "jsrps-kamalpur@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Patamda",
+          "phone": "9472725979"
+        },
+        {
+          "role": "CO Patamda",
+          "phone": "8340426332"
+        },
+        {
+          "role": "CDPO Patamda (Anganwadi)",
+          "phone": "8051213256"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Patamda",
+          "phone": "8084426738"
+        }
+      ]
+    },
+    {
+      "id": "boram",
+      "en": "Boram (Bodam)",
+      "hi": "बोड़ाम",
+      "aliases": [
+        "boram",
+        "bodam",
+        "बोड़ाम",
+        "बोडाम"
+      ],
+      "police": [
+        {
+          "name": "Bodam PS",
+          "phone": "9386316294"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Boram",
+          "phone": "7463886108"
+        },
+        {
+          "role": "CO Boram",
+          "phone": "8789869330"
+        }
+      ],
+      "health": []
+    },
+    {
+      "id": "ghatshila",
+      "en": "Ghatshila",
+      "hi": "घाटशिला",
+      "aliases": [
+        "ghatshila",
+        "ghatsila",
+        "galudih",
+        "घाटशिला",
+        "गालूडीह"
+      ],
+      "police": [
+        {
+          "name": "Ghatshila PS",
+          "phone": "9431706498",
+          "email": "jsrps-ghatshila@jhpolice.gov.in"
+        },
+        {
+          "name": "Galudih PS",
+          "phone": "9431534577",
+          "email": "jsrps-galudih@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Ghatshila",
+          "phone": "7856898222"
+        },
+        {
+          "role": "CO Ghatshila",
+          "phone": "8789131468"
+        },
+        {
+          "role": "SDO Ghatshila",
+          "phone": "7488620801"
+        },
+        {
+          "role": "Electricity (JBVNL Ghatshila division)",
+          "phone": "9431135917"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Ghatshila",
+          "phone": "9934391869"
+        }
+      ]
+    },
+    {
+      "id": "musabani",
+      "en": "Musabani",
+      "hi": "मुसाबनी",
+      "aliases": [
+        "musabani",
+        "jadugora",
+        "jaduguda",
+        "मुसाबनी",
+        "जादूगोड़ा"
+      ],
+      "police": [
+        {
+          "name": "Musabani PS",
+          "phone": "9431706499",
+          "email": "jsrps-musabani@jhpolice.gov.in"
+        },
+        {
+          "name": "Jadugora PS",
+          "phone": "9431706523",
+          "verify": true,
+          "note": "block mapping to confirm",
+          "email": "jsrps-jadugora@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Musabani",
+          "phone": "8825345462"
+        },
+        {
+          "role": "CO Musabani",
+          "phone": "7979842897"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Musabani",
+          "phone": "6203605674"
+        }
+      ]
+    },
+    {
+      "id": "dumaria",
+      "en": "Dumaria",
+      "hi": "डुमरिया",
+      "aliases": [
+        "dumaria",
+        "डुमरिया"
+      ],
+      "police": [
+        {
+          "name": "Dumaria PS",
+          "phone": "9431706524",
+          "email": "jsrps-dumaria@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Dumaria",
+          "phone": "7992348451"
+        },
+        {
+          "role": "CO Dumaria",
+          "phone": "7004241869"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Dumaria",
+          "phone": "9934534178"
+        }
+      ]
+    },
+    {
+      "id": "dhalbhumgarh",
+      "en": "Dhalbhumgarh",
+      "hi": "धालभूमगढ़",
+      "aliases": [
+        "dhalbhumgarh",
+        "dhalbhumgar",
+        "धालभूमगढ़"
+      ],
+      "police": [
+        {
+          "name": "Dhalbhumgarh PS",
+          "phone": "9431706519",
+          "email": "jsrps-dhalbhumgarh@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Dhalbhumgarh",
+          "phone": "7781081839"
+        },
+        {
+          "role": "CO Dhalbhumgarh",
+          "phone": "7004527416"
+        },
+        {
+          "role": "CDPO Dhalbhumgarh (Anganwadi)",
+          "phone": "8809313233"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Dhalbhumgarh",
+          "phone": "9199268633"
+        }
+      ]
+    },
+    {
+      "id": "chakulia",
+      "en": "Chakulia",
+      "hi": "चाकुलिया",
+      "aliases": [
+        "chakulia",
+        "chakuliya",
+        "चाकुलिया"
+      ],
+      "police": [
+        {
+          "name": "Chakulia PS",
+          "phone": "9431706520",
+          "email": "jsrps-chakulia@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Chakulia",
+          "phone": "9971023348"
+        },
+        {
+          "role": "CO Chakulia",
+          "phone": "9661267483"
+        },
+        {
+          "role": "Chakulia Nagar Panchayat",
+          "phone": "8192006249"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Chakulia",
+          "phone": "8809433772"
+        }
+      ]
+    },
+    {
+      "id": "gurabandha",
+      "en": "Gurabandha",
+      "hi": "गुड़ाबांदा",
+      "aliases": [
+        "gurabandha",
+        "gurabanda",
+        "गुड़ाबांदा"
+      ],
+      "police": [
+        {
+          "name": "Gurabandha PS",
+          "phone": "9431706528",
+          "email": "jsrps-gurabanda@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Gurabandha",
+          "phone": "8340584165"
+        },
+        {
+          "role": "CO Gurabandha",
+          "phone": "9572857896"
+        }
+      ],
+      "health": []
+    },
+    {
+      "id": "baharagora",
+      "en": "Baharagora",
+      "hi": "बहरागोड़ा",
+      "aliases": [
+        "baharagora",
+        "bahragora",
+        "barsol",
+        "shyamsundarpur",
+        "बहरागोड़ा",
+        "बरसोल"
+      ],
+      "police": [
+        {
+          "name": "Baharagora PS",
+          "phone": "9431706500",
+          "email": "jsrps-bahragora@jhpolice.gov.in"
+        },
+        {
+          "name": "Barsol PS",
+          "phone": "9431706527",
+          "email": "jsrps-barsol@jhpolice.gov.in"
+        },
+        {
+          "name": "Shyamsundarpur PS",
+          "phone": "9431706521",
+          "email": "jsrps-shyamsundarpur@jhpolice.gov.in"
+        }
+      ],
+      "offices": [
+        {
+          "role": "BDO Baharagora",
+          "phone": "9835823446"
+        },
+        {
+          "role": "CO Baharagora",
+          "phone": "7033957160"
+        }
+      ],
+      "health": [
+        {
+          "role": "MOIC Baharagora",
+          "phone": "9955314642"
+        }
+      ]
+    }
+  ]
+}
