@@ -139,7 +139,7 @@ export async function handleMessage(msg, store) {
     });
     await save(null, row.area_id);
     const replies = [caseReply(row, station)];
-    if (isSelfHarm(text)) replies.push("💙 आप अकेले नहीं हैं। Tele MANAS (मुफ़्त, 24x7): *14416*\nYou are not alone. Tele MANAS (free, 24x7): *14416*");
+    if (isSelfHarm(text)) replies.unshift("💙 आप अकेले नहीं हैं। अभी किसी से बात करें: Tele MANAS (मुफ़्त, 24x7) *14416*। जान का खतरा हो तो *112*।\nYou are not alone. Please talk to someone now: Tele MANAS (free, 24x7) *14416*. If your life is in danger, call *112*.");
     return { replies, caseRow: row };
   };
 
@@ -176,6 +176,12 @@ export async function handleMessage(msg, store) {
     if (GREETING.test(text)) {
       await save(null);
       return { replies: [welcomeText()] };
+    }
+    // Just a place name ("Jugsalai")? Note the area and wait for the actual problem.
+    const placeOnly = !hasMedia && text.split(/\s+/).length <= 3 && triage(text).reason === "no keyword matched" && findArea(text);
+    if (placeOnly) {
+      await save("awaiting_report", placeOnly.area.id);
+      return { replies: [`📍 ${placeOnly.area.hi} / ${placeOnly.area.en} नोट कर लिया। अब अपनी समस्या लिखें या फोटो भेजें।\nNoted ${placeOnly.area.en}. Now describe the problem or send a photo.`] };
     }
     return logCase();
   }

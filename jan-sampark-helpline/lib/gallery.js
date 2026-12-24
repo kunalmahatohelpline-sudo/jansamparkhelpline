@@ -1,4 +1,8 @@
 // Photos of Jharkhand shown on the home page (files in public/photos). Captions can be edited here.
+// A photo is shown only if its file exists, so a missing upload never leaves an empty box.
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 export const GALLERY = [
   { src: "/photos/sunset-falls.jpg", hi: "झरनों और जंगलों की धरती", en: "Land of waterfalls and forests", wide: true },
   { src: "/photos/birsa-statue.jpg", hi: "धरती आबा भगवान बिरसा मुंडा", en: "Bhagwan Birsa Munda", tall: true },
@@ -9,3 +13,6 @@ export const GALLERY = [
   { src: "/photos/baharagora.jpg", hi: "बहरागोड़ा", en: "Baharagora", tall: true },
   { src: "/photos/garden.jpg", hi: "जमशेदपुर का उद्यान", en: "Garden in Jamshedpur" },
 ];
+
+export const hasPhoto = (src) => existsSync(path.join(process.cwd(), "public", src));
+export const availablePhotos = () => GALLERY.filter((g) => hasPhoto(g.src));

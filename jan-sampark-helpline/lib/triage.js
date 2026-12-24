@@ -18,6 +18,10 @@ const RULES = [
       "बेहोश", "खून", "आत्महत्या", "बाढ़", "डूब", "सांप", "हाथी", "जान का खतरा", "बचाओ", "मदद करो",
       // Hindi typed in English letters
       "aag", "durghatna", "hadsa", "hatya", "khoon", "khun", "behosh", "atmahatya", "bachao", "bachaao",
+      "maar rahe", "maar raha", "mar rahe", "maar diya", "maar dala", "chaku", "chaaku", "churi", "goli", "pistol", "talwar",
+      "jaldi madad", "madad karo", "help me", "jaan se", "jeena nahi", "jina nahi", "marna chahta", "marna chahti", "mar jaunga",
+      "mar jaungi", "khudkushi", "zeher", "jahar kha", "end my life", "want to die",
+      "मार रहे", "मार डाला", "चाकू", "गोली", "जीना नहीं", "मरना चाहत", "खुदकुशी", "ज़हर", "जहर",
       "apharan", "laapata", "lapata", "gayab", "baadh", "badh", "doob", "saanp", "sanp", "hathi", "jaan ka khatra",
     ],
   },
@@ -65,6 +69,7 @@ export function triage(text) {
   return { urgency: "Medium", category: "General", reason: "no keyword matched" };
 }
 
-export const isSelfHarm = (text) => /suicide|kill myself|आत्महत्या/i.test(String(text || ""));
+export const isSelfHarm = (text) =>
+  /suicide|kill myself|end my life|want to die|atmahatya|khudkushi|jee?na nahi|jina nhi|marna chaht|mar jaung|zeher|jahar kha|sab khatam kar|आत्महत्या|खुदकुशी|जीना नहीं|मरना चाहत|मर जाऊं|ज़हर|जहर खा|सब खत्म कर/i.test(String(text || ""));
 
 export const STATUSES = ["New", "In progress", "Waiting on citizen", "Resolved", "Closed"];
