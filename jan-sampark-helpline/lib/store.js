@@ -43,6 +43,29 @@ create table if not exists wa_seen (
   message_id text primary key,
   seen_at timestamptz not null default now()
 );
+create table if not exists site_content (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by text
+);
+create table if not exists images (
+  id text primary key,
+  mime text not null,
+  data bytea not null,
+  name text,
+  created_at timestamptz not null default now()
+);
+create table if not exists suggestions (
+  id serial primary key,
+  created_at timestamptz not null default now(),
+  name text,
+  phone text,
+  area_id text,
+  topic text,
+  message text not null,
+  status text not null default 'New'
+);
 create table if not exists otp_codes (
   phone text primary key,
   code_hash text not null,
@@ -158,6 +181,50 @@ function pgStore(url) {
       const [s] = await sql`select last_inbound_at from wa_sessions where phone = ${phone}`;
       return s?.last_inbound_at || null;
     },
+
+    async getContent(key) {
+      await init();
+      const [r] = await sql`select value from site_content where key = ${key}`;
+      return r?.value ?? null;
+    },
+    async setContent(key, value, by) {
+      await init();
+      await sql`insert into site_content (key, value, updated_at, updated_by) values (${key}, ${sql.json(value)}, now(), ${by || null})
+        on conflict (key) do update set value = excluded.value, updated_at = now(), updated_by = excluded.updated_by`;
+    },
+    async saveImage(mime, data, name) {
+      await init();
+      const id = crypto.randomBytes(8).toString("hex");
+      await sql`insert into images (id, mime, data, name) values (${id}, ${mime}, ${data}, ${name || null})`;
+      return id;
+    },
+    async getImage(id) {
+      await init();
+      const [r] = await sql`select mime, data from images where id = ${id}`;
+      return r || null;
+    },
+    async listImages() {
+      await init();
+      return sql`select id, mime, name, created_at, length(data)::int as size from images order by created_at desc`;
+    },
+    async deleteImage(id) {
+      await init();
+      await sql`delete from images where id = ${id}`;
+    },
+    async addSuggestion(x) {
+      await init();
+      const [r] = await sql`insert into suggestions (name, phone, area_id, topic, message)
+        values (${x.name || null}, ${x.phone || null}, ${x.area_id || null}, ${x.topic || null}, ${x.message}) returning id`;
+      return r.id;
+    },
+    async listSuggestions() {
+      await init();
+      return sql`select * from suggestions order by created_at desc limit 500`;
+    },
+    async setSuggestionStatus(id, status) {
+      await init();
+      await sql`update suggestions set status = ${status} where id = ${id}`;
+    },
     /** Returns a new code, or null if too many codes were sent this hour. */
     async createOtp(phone) {
       await init();
@@ -190,6 +257,9 @@ function memoryStore() {
   const sessions = new Map();
   const citizens = new Map();
   const otps = new Map();
+  const content = new Map();
+  const images = new Map();
+  const suggestions = [];
   const seen = new Set();
   const open = (c) => !["Resolved", "Closed"].includes(c.status);
   return {
@@ -250,6 +320,39 @@ function memoryStore() {
     },
     async lastInbound(phone) {
       return sessions.get(phone)?.last_inbound_at || null;
+    },
+
+    async getContent(key) {
+      return content.get(key) ?? null;
+    },
+    async setContent(key, value) {
+      content.set(key, value);
+    },
+    async saveImage(mime, data, name) {
+      const id = crypto.randomBytes(8).toString("hex");
+      images.set(id, { id, mime, data, name, created_at: new Date(), size: data.length });
+      return id;
+    },
+    async getImage(id) {
+      return images.get(id) || null;
+    },
+    async listImages() {
+      return [...images.values()].reverse();
+    },
+    async deleteImage(id) {
+      images.delete(id);
+    },
+    async addSuggestion(x) {
+      const id = suggestions.length + 1;
+      suggestions.unshift({ ...x, id, status: "New", created_at: new Date() });
+      return id;
+    },
+    async listSuggestions() {
+      return suggestions;
+    },
+    async setSuggestionStatus(id, status) {
+      const x = suggestions.find((s) => s.id === Number(id));
+      if (x) x.status = status;
     },
     async createOtp(phone) {
       const row = otps.get(phone);
