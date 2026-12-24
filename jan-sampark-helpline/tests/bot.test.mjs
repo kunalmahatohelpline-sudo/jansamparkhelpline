@@ -205,3 +205,26 @@ test("scheme search", async () => {
   assert.ok(searchSchemes({ level: "Jharkhand" }).every((x) => x.level === "Jharkhand"));
   for (const x of SCHEMES) assert.match(x.link, /^https:\/\//);
 });
+
+test("after R, a bare place name is noted and the bot waits for the problem", async () => {
+  const s = memoryStore();
+  await say(s, "R");
+  const a = await say(s, "Potka");
+  assert.doesNotMatch(a.replies[0], /JH-\d{4}/);
+  assert.match(a.replies[0], /Potka/);
+  const b = await say(s, "5 din se paani nahi aa raha hai gaon mein");
+  assert.match(b.replies[0], /JH-\d{4}-\d{4}/);
+});
+
+test("Hinglish violence is Critical and tells them to call 112", async () => {
+  const s = memoryStore();
+  const { replies } = await say(s, "mere padosi ko maar rahe hain, chaku hai, jaldi madad karo");
+  assert.match(replies[0], /112/);
+  assert.equal(triage("goli chali hai").urgency, "Critical");
+});
+
+test("self-harm in Hinglish gets Tele MANAS first", async () => {
+  const s = memoryStore();
+  const { replies } = await say(s, "main jeena nahi chahta, sab khatam karna hai");
+  assert.match(replies[0], /14416/);
+});
