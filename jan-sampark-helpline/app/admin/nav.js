@@ -2,7 +2,7 @@ import { logout } from "./actions.js";
 
 export default function AdminNav({ user, active }) {
   const links = [
-    ["/admin", "Dashboard"], ["/desk", "Cases"], ["/desk/people", "People"], ["/admin/suggestions", "Suggestions"],
+    ["/admin", "Dashboard"], ["/desk", "Cases"], ["/desk/people", "People"], ["/admin/updates", "Updates & WhatsApp"], ["/admin/suggestions", "Suggestions"],
     ["/admin/pages", "Page text"], ["/admin/work", "Work done"], ["/admin/photos", "Photos"],
   ];
   return (

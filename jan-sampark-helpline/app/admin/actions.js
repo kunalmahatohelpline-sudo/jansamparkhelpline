@@ -3,7 +3,9 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getStore } from "../../lib/store.js";
-import { DEFAULTS, getContent } from "../../lib/content.js";
+import { DEFAULTS, getContent, safeUrl } from "../../lib/content.js";
+import { AREAS } from "../../lib/directory.js";
+import { sendTemplate } from "../../lib/whatsapp.js";
 import { STAFF_COOKIE, STAFF_MAX_AGE_S, makeStaffToken, checkPassword } from "../../lib/staff.js";
 
 const who = async () => (await headers()).get("x-desk-user") || "staff";
@@ -32,7 +34,7 @@ export async function logout() {
 /** Saves the text fields of one page (site, mp, sponsor). */
 export async function savePage(formData) {
   const key = str(formData, "key", 20);
-  if (!["site", "mp", "sponsor"].includes(key)) return;
+  if (!["site", "mp", "sponsor", "social"].includes(key)) return;
   const current = await getContent(key);
   const next = { ...current };
   for (const field of Object.keys(DEFAULTS[key])) {
@@ -42,6 +44,8 @@ export async function savePage(formData) {
         const [label, ...rest] = l.split("|");
         return { label: label.trim(), value: rest.join("|").trim() };
       }).filter((f) => f.label && f.value);
+    } else if (key === "social" && formData.has(field)) {
+      next[field] = safeUrl(str(formData, field, 300));
     } else if (formData.has(field)) {
       next[field] = str(formData, field, 20000);
     }
@@ -98,4 +102,54 @@ export async function setSuggestionStatus(formData) {
   const status = ["New", "Read", "Acted on"].includes(formData.get("status")) ? formData.get("status") : "Read";
   await getStore().setSuggestionStatus(Number(formData.get("id")), status);
   revalidatePath("/admin/suggestions");
+}
+
+const KINDS = ["News", "Alert", "Event", "Campaign"];
+
+export async function addAnnouncement(formData) {
+  const title = str(formData, "title", 200);
+  if (!title) redirect("/admin/updates?error=title");
+  const area = str(formData, "area", 40);
+  await getStore().addAnnouncement({
+    created_by: await who(),
+    kind: KINDS.includes(formData.get("kind")) ? formData.get("kind") : "News",
+    title,
+    body: str(formData, "body", 5000),
+    event_date: str(formData, "event_date", 60),
+    area_id: AREAS.some((a) => a.id === area) ? area : "",
+    photo: str(formData, "photo", 40),
+  });
+  revalidatePath("/", "layout");
+  redirect("/admin/updates?added=1");
+}
+
+export async function deleteAnnouncement(formData) {
+  await getStore().deleteAnnouncement(Number(formData.get("id")));
+  revalidatePath("/", "layout");
+}
+
+/** Sends one announcement to every opted-in WhatsApp subscriber (or those in its area). */
+export async function broadcastAnnouncement(formData) {
+  const id = Number(formData.get("id"));
+  const back = (q) => redirect(`/admin/updates?${q}#a${id}`);
+  if (formData.get("confirm") !== "yes") back("error=confirm");
+  const template = process.env.WHATSAPP_UPDATE_TEMPLATE;
+  if (!process.env.WHATSAPP_TOKEN || !template) back("error=notemplate");
+  const store = getStore();
+  const a = await store.getAnnouncement(id);
+  if (!a) back("error=missing");
+  const subs = await store.listSubscribers({ area_id: a.area_id || null });
+  const site = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+  const link = site ? `${site}/updates#u${a.id}` : "-";
+  const summary = [a.event_date ? `📅 ${a.event_date}.` : "", a.body || ""].join(" ").trim();
+  let sent = 0, failed = 0;
+  for (let i = 0; i < subs.length; i += 10) {
+    const batch = subs.slice(i, i + 10);
+    const results = await Promise.all(batch.map((s) =>
+      sendTemplate(s.phone, template, process.env.WHATSAPP_UPDATE_LANG || "hi", [a.title, summary.slice(0, 600), link]).catch(() => ({ ok: false }))));
+    for (const r of results) r.ok ? sent++ : failed++;
+  }
+  await store.logBroadcast({ announcement_id: id, created_by: await who(), audience: a.area_id || "all", sent, failed });
+  revalidatePath("/admin/updates");
+  back(`sent=${sent}&failed=${failed}`);
 }
