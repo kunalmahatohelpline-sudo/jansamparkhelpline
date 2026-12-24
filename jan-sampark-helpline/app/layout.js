@@ -1,10 +1,17 @@
 import "./globals.css";
+import { Landscape } from "./art.js";
+import { Mukta, Rozha_One } from "next/font/google";
+
+const body = Mukta({ subsets: ["devanagari", "latin"], weight: ["400", "600", "800"], variable: "--font-body", display: "swap" });
+const display = Rozha_One({ subsets: ["devanagari", "latin"], weight: "400", variable: "--font-display", display: "swap" });
 import { getContent, img, SOCIAL, safeUrl } from "../lib/content.js";
 import { getStore } from "../lib/store.js";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
+  metadataBase: new URL(process.env.PUBLIC_URL || "https://jan-sampark-helpline.onrender.com"),
+  icons: { icon: "/logo.svg" },
   title: process.env.HELPLINE_NAME || "Jan Sampark Helpline",
   description: "East Singhbhum helpline numbers, complaints, suggestions and government schemes",
 };
@@ -19,6 +26,7 @@ const NAV = [
   ["/sponsor", "प्रायोजक", "Sponsor"],
   ["/updates", "सूचनाएं", "Updates"],
   ["/suggestions", "सुझाव", "Suggestions"],
+  ["/share", "शेयर", "Share / QR"],
 ];
 
 export default async function RootLayout({ children }) {
@@ -32,12 +40,12 @@ export default async function RootLayout({ children }) {
       .find((a) => a.kind === "Alert" && Date.now() - new Date(a.created_at).getTime() < 3 * 24 * 3600 * 1000);
   } catch {}
   return (
-    <html lang="hi">
+    <html lang="hi" className={`${body.variable} ${display.variable}`}>
       <body>
-        <div className="tricolour" aria-hidden="true"><span /><span /><span /></div>
+        <div className="sohrai" aria-hidden="true" />
         <header className="masthead">
           <a className="brand" href="/">
-            {mp.photo ? <img src={img(mp.photo)} alt="" className="brand-photo" /> : <span className="brand-mark">जन</span>}
+            <img src="/logo.svg" alt="" className="brand-logo" width="52" height="52" />
             <span>
               <strong>{site.title_hi}</strong>
               <small>{site.title_en} · {mp.role_en}</small>
@@ -57,6 +65,7 @@ export default async function RootLayout({ children }) {
         )}
         {children}
         <footer className="sitefoot">
+          <Landscape className="foot-landscape" />
           <div className="wrap">
             <div className="foot-grid">
               <div>

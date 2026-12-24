@@ -1,7 +1,9 @@
 // Home page: hero, quick actions, MP and sponsor, latest work.
 import { getContent, img, paragraphs } from "../lib/content.js";
+import { Landscape, SalLeaf } from "./art.js";
 import { STATEWIDE } from "../lib/directory.js";
 import { getStore } from "../lib/store.js";
+import { GALLERY } from "../lib/gallery.js";
 
 export default async function Home() {
   const [site, mp, sponsor, work] = await Promise.all(["site", "mp", "sponsor", "work"].map(getContent));
@@ -11,7 +13,7 @@ export default async function Home() {
   try { news = await getStore().listAnnouncements({ limit: 3 }); } catch {}
   return (
     <main>
-      <section className="hero" style={site.hero_photo ? { "--hero": `url(${img(site.hero_photo)})` } : undefined}>
+      <section className="hero" style={{ "--hero": `url(${site.hero_photo ? img(site.hero_photo) : "/photos/sunset-falls.jpg"})` }}>
         <div className="wrap hero-inner">
           <div>
             <p className="eyebrow">पूर्वी सिंहभूम · जमशेदपुर · East Singhbhum</p>
@@ -31,6 +33,8 @@ export default async function Home() {
             </figure>
           )}
         </div>
+        <div className="sun-glow" aria-hidden="true" />
+        <Landscape />
       </section>
 
       <div className="wrap">
@@ -76,7 +80,33 @@ export default async function Home() {
           ))}
         </section>
 
+
+        <section className="area">
+          <img src="/photos/jharkhand-map.jpg" alt="Map of Jharkhand districts, East Singhbhum in the south-east" />
+          <div>
+            <p className="eyebrow">हमारा क्षेत्र / Our area</p>
+            <h2>पूर्वी सिंहभूम, झारखंड</h2>
+            <p>जमशेदपुर लोकसभा क्षेत्र पूर्वी सिंहभूम ज़िले में, झारखंड के दक्षिण-पूर्व कोने पर है। यह हेल्पलाइन ज़िले के हर प्रखंड और थाना क्षेत्र के नागरिकों के लिए है।</p>
+            <p className="muted">Jamshedpur Lok Sabha seat lies in East Singhbhum district, in the south-east corner of Jharkhand. The helpline serves every block and police station area of the district.</p>
+            <a className="more" href="/numbers">अपने क्षेत्र के नंबर / Numbers for your area →</a>
+            <p className="credit">Map: Wikimedia Commons, CC BY-SA</p>
+          </div>
+        </section>
+
+        <section className="gallery-wrap">
+          <div className="section-head"><h2>हमारा झारखंड / Our Jharkhand</h2></div>
+          <div className="gallery">
+            {GALLERY.map((g) => (
+              <figure key={g.src} className={[g.wide && "wide", g.tall && "tall"].filter(Boolean).join(" ")}>
+                <img src={g.src} alt={g.en} />
+                <figcaption>{g.hi}<small>{g.en}{g.credit ? ` · Photo: ${g.credit}` : ""}</small></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
         <section className="feature">
+          <SalLeaf className="sal-leaf corner" rotate={-25} />
           <div className="feature-photo">{mp.photo ? <img src={img(mp.photo)} alt={mp.name_en} /> : <div className="ph">MP</div>}</div>
           <div>
             <p className="eyebrow">हमारे सांसद / Our MP</p>
@@ -108,6 +138,7 @@ export default async function Home() {
         )}
 
         <section className="feature sponsor">
+          <SalLeaf className="sal-leaf corner" rotate={-25} />
           <div className="feature-photo">{sponsor.photo ? <img src={img(sponsor.photo)} alt={sponsor.name_en} /> : <div className="ph">KM</div>}</div>
           <div>
             <p className="eyebrow">{sponsor.role_hi} / {sponsor.role_en}</p>
