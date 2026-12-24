@@ -1,5 +1,6 @@
 import "./globals.css";
-import { getContent, img } from "../lib/content.js";
+import { getContent, img, SOCIAL, safeUrl } from "../lib/content.js";
+import { getStore } from "../lib/store.js";
 
 export const dynamic = "force-dynamic";
 
@@ -16,12 +17,20 @@ const NAV = [
   ["/about-mp", "सांसद", "About MP"],
   ["/work", "कार्य", "Work done"],
   ["/sponsor", "प्रायोजक", "Sponsor"],
+  ["/updates", "सूचनाएं", "Updates"],
   ["/suggestions", "सुझाव", "Suggestions"],
 ];
 
 export default async function RootLayout({ children }) {
   const site = await getContent("site");
   const mp = await getContent("mp");
+  const social = await getContent("social");
+  const links = SOCIAL.map(([k, label, icon]) => [safeUrl(social[k]), label, icon]).filter(([u]) => u);
+  let alert = null;
+  try {
+    alert = (await getStore().listAnnouncements({ limit: 10 }))
+      .find((a) => a.kind === "Alert" && Date.now() - new Date(a.created_at).getTime() < 3 * 24 * 3600 * 1000);
+  } catch {}
   return (
     <html lang="hi">
       <body>
@@ -41,6 +50,11 @@ export default async function RootLayout({ children }) {
             <a key={href} href={href}><span>{hi}</span><small>{en}</small></a>
           ))}
         </nav>
+        {alert && (
+          <a className="alert-banner" href={`/updates#u${alert.id}`}>
+            <strong>⚠️ {alert.title}</strong>{alert.event_date ? ` · ${alert.event_date}` : ""} <span>और जानें / More →</span>
+          </a>
+        )}
         {children}
         <footer className="sitefoot">
           <div className="wrap">
@@ -60,6 +74,14 @@ export default async function RootLayout({ children }) {
               <div>
                 <strong>स्टाफ / Staff</strong>
                 <p><a href="/admin">Admin login</a></p>
+                {links.length > 0 && (
+                  <>
+                    <strong>फ़ॉलो करें / Follow</strong>
+                    <p className="social">
+                      {links.map(([u, label, icon]) => <a key={u} href={u} target="_blank" rel="noopener" title={label} aria-label={label}>{icon}</a>)}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>

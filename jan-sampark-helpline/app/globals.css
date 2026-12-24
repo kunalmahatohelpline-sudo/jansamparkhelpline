@@ -142,3 +142,20 @@ h1, h2, h3 { color:var(--navy); line-height:1.25; }
   .profile { flex-direction:column; align-items:flex-start; } .foot-grid { grid-template-columns:1fr; }
   .sitenav { justify-content:flex-start; } .brand small { display:none; }
 }
+
+/* Updates, alerts, social */
+.alert-banner { display:block; background:var(--crit); color:#fff; text-decoration:none; padding:10px 16px; text-align:center; }
+.alert-banner span { opacity:.85; margin-left:8px; text-decoration:underline; }
+.news { margin:0 0 28px; }
+.news-list { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.news-item { background:#fff; border:1px solid var(--line); border-left:5px solid var(--med); border-radius:12px; padding:14px; text-decoration:none; color:var(--ink); display:flex; flex-direction:column; gap:6px; }
+.news-item.kind-Alert { border-left-color:var(--crit); } .news-item.kind-Event { border-left-color:var(--saffron); } .news-item.kind-Campaign { border-left-color:var(--green); }
+.kind { display:inline-block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:6px; background:#eef4ff; color:var(--med); width:max-content; }
+.kind-Alert.kind { background:#fef3f2; color:var(--crit); } .kind-Event.kind { background:#fff4e5; color:#b54708; } .kind-Campaign.kind { background:#ecfdf3; color:var(--ok); }
+.work-item.kind-Alert { border-left-color:var(--crit); } .work-item.kind-Event { border-left-color:var(--saffron); }
+.social { display:flex; gap:8px; flex-wrap:wrap; }
+.social a { display:inline-grid; place-items:center; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-weight:700; }
+.btn.small { padding:7px 12px; font-size:.88rem; border-radius:8px; }
+button.btn { cursor:pointer; font:inherit; font-weight:700; } button.btn:disabled { opacity:.45; cursor:not-allowed; }
+@media (max-width:860px) { .news-list { grid-template-columns:1fr; } }
+.case .row > .tag:first-child { margin-left:0; }

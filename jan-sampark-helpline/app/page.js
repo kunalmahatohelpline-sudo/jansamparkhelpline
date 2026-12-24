@@ -1,11 +1,14 @@
 // Home page: hero, quick actions, MP and sponsor, latest work.
 import { getContent, img, paragraphs } from "../lib/content.js";
 import { STATEWIDE } from "../lib/directory.js";
+import { getStore } from "../lib/store.js";
 
 export default async function Home() {
   const [site, mp, sponsor, work] = await Promise.all(["site", "mp", "sponsor", "work"].map(getContent));
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const latest = (work.items || []).slice(0, 3);
+  let news = [];
+  try { news = await getStore().listAnnouncements({ limit: 3 }); } catch {}
   return (
     <main>
       <section className="hero" style={site.hero_photo ? { "--hero": `url(${img(site.hero_photo)})` } : undefined}>
@@ -39,6 +42,24 @@ export default async function Home() {
             </a>
           ))}
         </section>
+
+        {news.length > 0 && (
+          <section className="news">
+            <div className="section-head">
+              <h2>ताज़ा सूचनाएं / Latest updates</h2>
+              <a className="more" href="/updates">सभी देखें / See all →</a>
+            </div>
+            <div className="news-list">
+              {news.map((a) => (
+                <a key={a.id} href={`/updates#u${a.id}`} className={`news-item kind-${a.kind}`}>
+                  <span className={`kind kind-${a.kind}`}>{a.kind}</span>
+                  <strong>{a.title}</strong>
+                  {a.event_date && <span className="muted">📅 {a.event_date}</span>}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="tiles">
           {[
