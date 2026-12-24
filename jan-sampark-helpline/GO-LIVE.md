@@ -38,6 +38,20 @@ Have ready: a NEW SIM that is not on WhatsApp.
 7. WhatsApp Manager > Message templates > Create > **Authentication** > name `login_code`, "Copy code" button. When approved, set `WHATSAPP_OTP_TEMPLATE=login_code` in Render.
 8. Add a payment method in Meta Business, then start **Business verification**.
 
+## 3b. WhatsApp announcements and campaigns (after step 3)
+People join by sending **JOIN** to the helpline number (STOP to leave). The admin panel's **Updates & WhatsApp** page can then send any announcement to everyone who joined (or only one area).
+
+1. In WhatsApp Manager → Message templates → Create template. Name `public_update`, language **Hindi**.
+   - Category **Utility** for alerts and service updates (about ₹0.115 + GST per message), or **Marketing** for campaigns and event promotion (about ₹0.86 + GST per message). Meta decides the final category.
+   - Body (exactly three variables):
+     `{{1}}` new line `{{2}}` new line `पूरी जानकारी / Details: {{3}}`
+   - Add a footer: `STOP भेजकर सूचनाएं बंद करें / Send STOP to stop`
+2. When Meta approves it, add in Render → Environment: `WHATSAPP_UPDATE_TEMPLATE=public_update`, `WHATSAPP_UPDATE_LANG=hi`, and `PUBLIC_URL=https://<your site address>`.
+3. The "Send to subscribers" button turns on. Each send is logged under Broadcast history.
+
+Until then, "Share on WhatsApp" opens WhatsApp with the announcement ready to forward to groups or a WhatsApp Channel (free, done by hand).
+Rates are Meta's India card from 1 Oct 2026 as reported by resellers; check Meta's pricing page before a large campaign.
+
 ## 4. Tell Claude "it's live" with the address
 Claude then tests the bot, website and desk end to end and fixes anything.
 Before announcing publicly: call every number in `data/directory.json` once.
