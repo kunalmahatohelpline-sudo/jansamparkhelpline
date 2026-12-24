@@ -83,7 +83,7 @@ export default async function RootLayout({ children }) {
               </div>
               <div>
                 <strong>स्टाफ / Staff</strong>
-                <p><a href="/admin">Admin login</a></p>
+                <p><a href="/privacy">गोपनीयता / Privacy</a> · <a href="/admin">Admin login</a></p>
                 {links.length > 0 && (
                   <>
                     <strong>फ़ॉलो करें / Follow</strong>

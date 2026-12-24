@@ -267,3 +267,4 @@ a { color:#2f6b33; }
 }
 html, body { overflow-x:clip; }
 .gallery figure.long { grid-column:span 2; }
+.prose { max-width:760px; padding-top:28px; padding-bottom:20px; } .prose h2 { margin-top:26px; } .prose li { margin:6px 0; }
