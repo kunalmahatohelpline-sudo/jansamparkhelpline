@@ -105,7 +105,7 @@ export default async function Home() {
           <div className="section-head"><h2>हमारा झारखंड / Our Jharkhand</h2></div>
           <div className="gallery">
             {photos.map((g) => (
-              <figure key={g.src} className={[g.wide && "wide", g.tall && "tall"].filter(Boolean).join(" ")}>
+              <figure key={g.src} className={[g.wide && "wide", g.tall && "tall", g.long && "long"].filter(Boolean).join(" ")}>
                 <img src={g.src} alt={g.en} />
                 <figcaption>{g.hi}<small>{g.en}{g.credit ? ` · Photo: ${g.credit}` : ""}</small></figcaption>
               </figure>

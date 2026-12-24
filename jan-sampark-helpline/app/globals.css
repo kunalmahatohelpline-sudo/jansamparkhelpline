@@ -266,3 +266,4 @@ a { color:#2f6b33; }
   .sohrai-frieze { height:44px; }
 }
 html, body { overflow-x:clip; }
+.gallery figure.long { grid-column:span 2; }
