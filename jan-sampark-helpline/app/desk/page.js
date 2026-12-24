@@ -1,3 +1,5 @@
+import AdminNav from "../admin/nav.js";
+import { headers } from "next/headers";
 import { getStore } from "../../lib/store.js";
 import { areaById, stationByName } from "../../lib/directory.js";
 import { URGENCY, TARGET, STATUSES } from "../../lib/triage.js";
@@ -40,7 +42,10 @@ export default async function Desk({ searchParams }) {
     return `/desk?${q2}`;
   };
 
+  const user = (await headers()).get("x-desk-user");
   return (
+    <>
+    <AdminNav user={user} active="/desk" />
     <main className="wrap">
       <header className="top">
         <div className="row">
@@ -145,5 +150,6 @@ export default async function Desk({ searchParams }) {
         );
       })}
     </main>
+    </>
   );
 }
