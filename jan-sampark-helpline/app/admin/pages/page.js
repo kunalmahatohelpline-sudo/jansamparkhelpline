@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { getContent, img } from "../../../lib/content.js";
+import { getContent, img, SOCIAL } from "../../../lib/content.js";
 import { getStore } from "../../../lib/store.js";
 import { savePage } from "../actions.js";
 import AdminNav from "../nav.js";
@@ -19,7 +19,7 @@ function PhotoPicker({ name, value, photos }) {
 export default async function Pages({ searchParams }) {
   const sp = await searchParams;
   const user = (await headers()).get("x-desk-user");
-  const [site, mp, sponsor, photos] = await Promise.all([getContent("site"), getContent("mp"), getContent("sponsor"), getStore().listImages()]);
+  const [site, mp, sponsor, social, photos] = await Promise.all([getContent("site"), getContent("mp"), getContent("sponsor"), getContent("social"), getStore().listImages()]);
   const Saved = ({ k }) => (sp?.saved === k ? <p className="ok">Saved. The live page is updated.</p> : null);
   return (
     <>
@@ -56,6 +56,16 @@ export default async function Pages({ searchParams }) {
           <label>Short introduction (shown on the home page)<textarea name="intro" rows={3} defaultValue={sponsor.intro} /></label>
           <label>Life and journey<textarea name="body" rows={12} defaultValue={sponsor.body} /></label>
           <button>Save sponsor page</button>
+        </form>
+
+        <form action={savePage} className="stack card" id="social">
+          <input type="hidden" name="key" value="social" />
+          <h2>Social media pages</h2><Saved k="social" />
+          <p className="muted">Paste full links starting with https://. Leave empty to hide. They show in the footer and on the Updates page.</p>
+          {SOCIAL.map(([k, label]) => (
+            <label key={k}>{label}<input name={k} type="url" defaultValue={social[k]} placeholder="https://" /></label>
+          ))}
+          <button>Save social links</button>
         </form>
 
         <form action={savePage} className="stack card" id="site">
