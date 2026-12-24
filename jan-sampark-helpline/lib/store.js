@@ -66,6 +66,33 @@ create table if not exists suggestions (
   message text not null,
   status text not null default 'New'
 );
+create table if not exists announcements (
+  id serial primary key,
+  created_at timestamptz not null default now(),
+  created_by text,
+  kind text not null default 'News',
+  title text not null,
+  body text,
+  event_date text,
+  area_id text,
+  photo text,
+  published boolean not null default true
+);
+create table if not exists subscribers (
+  phone text primary key,
+  area_id text,
+  subscribed boolean not null default true,
+  changed_at timestamptz not null default now()
+);
+create table if not exists broadcasts (
+  id serial primary key,
+  announcement_id int,
+  created_at timestamptz not null default now(),
+  created_by text,
+  audience text,
+  sent int not null default 0,
+  failed int not null default 0
+);
 create table if not exists otp_codes (
   phone text primary key,
   code_hash text not null,
@@ -225,6 +252,52 @@ function pgStore(url) {
       await init();
       await sql`update suggestions set status = ${status} where id = ${id}`;
     },
+    async addAnnouncement(a) {
+      await init();
+      const [r] = await sql`insert into announcements (created_by, kind, title, body, event_date, area_id, photo)
+        values (${a.created_by || null}, ${a.kind}, ${a.title}, ${a.body || null}, ${a.event_date || null}, ${a.area_id || null}, ${a.photo || null})
+        returning *`;
+      return r;
+    },
+    async listAnnouncements({ limit = 100 } = {}) {
+      await init();
+      return sql`select a.*, (select coalesce(sum(sent), 0)::int from broadcasts b where b.announcement_id = a.id) as sent_count
+        from announcements a where published order by created_at desc limit ${limit}`;
+    },
+    async getAnnouncement(id) {
+      await init();
+      const [r] = await sql`select * from announcements where id = ${id}`;
+      return r || null;
+    },
+    async deleteAnnouncement(id) {
+      await init();
+      await sql`update announcements set published = false where id = ${id}`;
+    },
+    async setSubscriber(phone, subscribed, area_id) {
+      await init();
+      await sql`insert into subscribers (phone, area_id, subscribed, changed_at) values (${phone}, ${area_id || null}, ${subscribed}, now())
+        on conflict (phone) do update set subscribed = excluded.subscribed, changed_at = now(),
+          area_id = coalesce(excluded.area_id, subscribers.area_id)`;
+    },
+    async listSubscribers({ area_id } = {}) {
+      await init();
+      return sql`select phone, area_id from subscribers where subscribed
+        and (${area_id || null}::text is null or area_id = ${area_id || null} or area_id is null)`;
+    },
+    async countSubscribers() {
+      await init();
+      const [r] = await sql`select count(*) filter (where subscribed)::int as n from subscribers`;
+      return r.n;
+    },
+    async logBroadcast(b) {
+      await init();
+      await sql`insert into broadcasts (announcement_id, created_by, audience, sent, failed)
+        values (${b.announcement_id}, ${b.created_by || null}, ${b.audience || null}, ${b.sent}, ${b.failed})`;
+    },
+    async listBroadcasts() {
+      await init();
+      return sql`select b.*, a.title from broadcasts b left join announcements a on a.id = b.announcement_id order by b.created_at desc limit 50`;
+    },
     /** Returns a new code, or null if too many codes were sent this hour. */
     async createOtp(phone) {
       await init();
@@ -260,6 +333,9 @@ function memoryStore() {
   const content = new Map();
   const images = new Map();
   const suggestions = [];
+  const announcements = [];
+  const subscribers = new Map();
+  const broadcasts = [];
   const seen = new Set();
   const open = (c) => !["Resolved", "Closed"].includes(c.status);
   return {
@@ -353,6 +429,39 @@ function memoryStore() {
     async setSuggestionStatus(id, status) {
       const x = suggestions.find((s) => s.id === Number(id));
       if (x) x.status = status;
+    },
+    async addAnnouncement(a) {
+      const r = { ...a, id: announcements.length + 1, created_at: new Date(), published: true };
+      announcements.unshift(r);
+      return r;
+    },
+    async listAnnouncements({ limit = 100 } = {}) {
+      return announcements.filter((a) => a.published).slice(0, limit).map((a) => ({
+        ...a, sent_count: broadcasts.filter((b) => b.announcement_id === a.id).reduce((n, b) => n + b.sent, 0),
+      }));
+    },
+    async getAnnouncement(id) {
+      return announcements.find((a) => a.id === Number(id)) || null;
+    },
+    async deleteAnnouncement(id) {
+      const a = announcements.find((x) => x.id === Number(id));
+      if (a) a.published = false;
+    },
+    async setSubscriber(phone, subscribed, area_id) {
+      const old = subscribers.get(phone);
+      subscribers.set(phone, { phone, subscribed, area_id: area_id || old?.area_id || null });
+    },
+    async listSubscribers({ area_id } = {}) {
+      return [...subscribers.values()].filter((s) => s.subscribed && (!area_id || !s.area_id || s.area_id === area_id));
+    },
+    async countSubscribers() {
+      return [...subscribers.values()].filter((s) => s.subscribed).length;
+    },
+    async logBroadcast(b) {
+      broadcasts.unshift({ ...b, id: broadcasts.length + 1, created_at: new Date() });
+    },
+    async listBroadcasts() {
+      return broadcasts.map((b) => ({ ...b, title: announcements.find((a) => a.id === b.announcement_id)?.title }));
     },
     async createOtp(phone) {
       const row = otps.get(phone);

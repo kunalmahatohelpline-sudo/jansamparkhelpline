@@ -111,3 +111,33 @@ export async function sendOtpTemplate(to, code) {
   if (!res.ok) console.error("WhatsApp OTP send failed", res.status, await res.text());
   return { ok: res.ok };
 }
+
+/** WhatsApp template parameters may not contain new lines, tabs or more than 4 spaces in a row. */
+export const templateParam = (s, max = 900) =>
+  String(s || "").replace(/[\r\n\t]+/g, " ").replace(/ {4,}/g, "   ").trim().slice(0, max) || "-";
+
+/**
+ * Sends an approved template (needed for any message outside the 24-hour reply window,
+ * e.g. announcements to subscribers). bodyParams fill {{1}}, {{2}}, ... in the template body.
+ */
+export async function sendTemplate(to, name, lang, bodyParams = []) {
+  const token = process.env.WHATSAPP_TOKEN;
+  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  if (!token || !phoneId || !name) return { ok: false, skipped: true };
+  const res = await fetch(`${GRAPH()}/${phoneId}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to,
+      type: "template",
+      template: {
+        name,
+        language: { code: lang || "hi" },
+        components: bodyParams.length ? [{ type: "body", parameters: bodyParams.map((t) => ({ type: "text", text: templateParam(t) })) }] : [],
+      },
+    }),
+  });
+  if (!res.ok) console.error("WhatsApp template send failed", to, res.status, await res.text());
+  return { ok: res.ok };
+}

@@ -13,6 +13,8 @@ const SITE = () => (process.env.PUBLIC_URL || "").replace(/\/$/, "");
 
 const GREETING = /^(hi|hii+|hello|helo|hey|namaste|namaskar|start|menu|help|0|नमस्ते|नमस्कार|प्रणाम|मेनू|हेलो|हाय)$/i;
 const REPORT = /^(r|report|complaint|shikayat|शिकायत|समस्या)$/i;
+const JOIN = /^(join|subscribe|updates|alerts|जुड़ें|जुड़े|अपडेट|सूचना)$/i;
+const LEAVE = /^(stop|unsubscribe|band|बंद|रोकें)$/i;
 const HELPLINES = /^(h|helpline|helplines|numbers|हेल्पलाइन|नंबर)$/i;
 const SCHEMES_CMD = /^(s|scheme|schemes|yojana|yojna|yojanaye|sarkari yojana|योजना|योजनाएं|सरकारी योजना)$/i;
 // Words that mean "tell me about it", versus words that mean "I have a problem with it".
@@ -49,6 +51,7 @@ export function welcomeText() {
     "*R* = शिकायत / समस्या दर्ज करें / Report a problem or complaint",
     "*H* = सभी हेल्पलाइन / All helplines",
     "*S* = सरकारी योजनाएं / Government schemes",
+    "*JOIN* = सूचना और अलर्ट पाएं / Get updates and alerts",
   ];
   if (SITE()) lines.push("", `🌐 ऑनलाइन शिकायत और स्थिति / File & track online: ${SITE()}/complaint`);
   return lines.join("\n");
@@ -184,6 +187,16 @@ export async function handleMessage(msg, store) {
   }
 
   // 3. Commands.
+  if (JOIN.test(text) && store.setSubscriber) {
+    await store.setSubscriber(msg.from, true, session.area_id);
+    await save(null);
+    return { replies: ["✅ आप सूचनाओं से जुड़ गए हैं। ज़रूरी सूचना, कार्यक्रम और अलर्ट यहीं मिलेंगे। बंद करने के लिए STOP भेजें।\nYou will now get important updates, events and alerts here. Send STOP to stop."] };
+  }
+  if (LEAVE.test(text) && store.setSubscriber) {
+    await store.setSubscriber(msg.from, false);
+    await save(null);
+    return { replies: ["आपको अब सूचनाएं नहीं भेजी जाएंगी। फिर से जुड़ने के लिए JOIN भेजें।\nYou will no longer get updates. Send JOIN to subscribe again."] };
+  }
   if (REPORT.test(text)) {
     await save("awaiting_report");
     return { replies: [REPORT_PROMPT] };
