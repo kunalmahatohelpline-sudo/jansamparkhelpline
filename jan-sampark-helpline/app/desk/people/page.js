@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import AdminNav from "../../admin/nav.js";
 import { getStore } from "../../../lib/store.js";
 
 export const dynamic = "force-dynamic";
@@ -6,7 +8,10 @@ const ist = (d) => (d ? new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Ko
 export default async function People({ searchParams }) {
   const q = ((await searchParams).q || "").trim() || null;
   const people = await getStore().listCitizens({ q });
+  const user = (await headers()).get("x-desk-user");
   return (
+    <>
+    <AdminNav user={user} active="/desk/people" />
     <main className="wrap">
       <div className="row"><h1>People</h1><a href="/desk" style={{ marginLeft: "auto" }}>← Cases</a></div>
       <p className="muted">Everyone who has contacted the helpline on WhatsApp or the website.</p>
@@ -31,5 +36,6 @@ export default async function People({ searchParams }) {
       </table>
       {!people.length && <p className="empty">Nobody yet.</p>}
     </main>
+    </>
   );
 }
