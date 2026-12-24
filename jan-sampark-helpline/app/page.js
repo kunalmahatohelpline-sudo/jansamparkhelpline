@@ -3,17 +3,21 @@ import { getContent, img, paragraphs } from "../lib/content.js";
 import { Landscape, SalLeaf } from "./art.js";
 import { STATEWIDE } from "../lib/directory.js";
 import { getStore } from "../lib/store.js";
-import { GALLERY } from "../lib/gallery.js";
+import { availablePhotos, hasPhoto } from "../lib/gallery.js";
+import { SohraiPanel, SohraiFrieze } from "./sohrai.js";
 
 export default async function Home() {
   const [site, mp, sponsor, work] = await Promise.all(["site", "mp", "sponsor", "work"].map(getContent));
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const latest = (work.items || []).slice(0, 3);
+  const photos = availablePhotos();
+  const heroPhoto = site.hero_photo ? img(site.hero_photo) : hasPhoto("/photos/sunset-falls.jpg") ? "/photos/sunset-falls.jpg" : null;
+  const showMap = hasPhoto("/photos/jharkhand-map.jpg");
   let news = [];
   try { news = await getStore().listAnnouncements({ limit: 3 }); } catch {}
   return (
     <main>
-      <section className="hero" style={{ "--hero": `url(${site.hero_photo ? img(site.hero_photo) : "/photos/sunset-falls.jpg"})` }}>
+      <section className={heroPhoto ? "hero photo" : "hero"} style={heroPhoto ? { "--hero": `url(${heroPhoto})` } : undefined}>
         <div className="wrap hero-inner">
           <div>
             <p className="eyebrow">पूर्वी सिंहभूम · जमशेदपुर · East Singhbhum</p>
@@ -48,7 +52,7 @@ export default async function Home() {
         </section>
 
         {news.length > 0 && (
-          <section className="news">
+          <section className="news" data-reveal>
             <div className="section-head">
               <h2>ताज़ा सूचनाएं / Latest updates</h2>
               <a className="more" href="/updates">सभी देखें / See all →</a>
@@ -65,7 +69,8 @@ export default async function Home() {
           </section>
         )}
 
-        <section className="tiles">
+        <section className="tiles art-host" data-reveal>
+          <SohraiPanel className="art-bg" />
           {[
             ["/complaint", "📝", "शिकायत", "File and track a complaint. It goes to the nearest police station or office."],
             ["/numbers", "📞", "ज़रूरी नंबर", "Police, hospitals and block offices for your area."],
@@ -81,31 +86,36 @@ export default async function Home() {
         </section>
 
 
-        <section className="area">
-          <img src="/photos/jharkhand-map.jpg" alt="Map of Jharkhand districts, East Singhbhum in the south-east" />
+        <SohraiFrieze />
+
+        <section className="area art-host" data-reveal>
+          <SohraiPanel className="art-bg right" />
+          {showMap && <img src="/photos/jharkhand-map.jpg" alt="Map of Jharkhand districts, East Singhbhum in the south-east" />}
           <div>
             <p className="eyebrow">हमारा क्षेत्र / Our area</p>
             <h2>पूर्वी सिंहभूम, झारखंड</h2>
             <p>जमशेदपुर लोकसभा क्षेत्र पूर्वी सिंहभूम ज़िले में, झारखंड के दक्षिण-पूर्व कोने पर है। यह हेल्पलाइन ज़िले के हर प्रखंड और थाना क्षेत्र के नागरिकों के लिए है।</p>
             <p className="muted">Jamshedpur Lok Sabha seat lies in East Singhbhum district, in the south-east corner of Jharkhand. The helpline serves every block and police station area of the district.</p>
             <a className="more" href="/numbers">अपने क्षेत्र के नंबर / Numbers for your area →</a>
-            <p className="credit">Map: Wikimedia Commons, CC BY-SA</p>
+            {showMap && <p className="credit">Map: Wikimedia Commons, CC BY-SA</p>}
           </div>
         </section>
 
-        <section className="gallery-wrap">
+        {photos.length > 0 && <section className="gallery-wrap" data-reveal>
           <div className="section-head"><h2>हमारा झारखंड / Our Jharkhand</h2></div>
           <div className="gallery">
-            {GALLERY.map((g) => (
+            {photos.map((g) => (
               <figure key={g.src} className={[g.wide && "wide", g.tall && "tall"].filter(Boolean).join(" ")}>
                 <img src={g.src} alt={g.en} />
                 <figcaption>{g.hi}<small>{g.en}{g.credit ? ` · Photo: ${g.credit}` : ""}</small></figcaption>
               </figure>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section className="feature">
+        <SohraiFrieze />
+
+        <section className="feature" data-reveal>
           <SalLeaf className="sal-leaf corner" rotate={-25} />
           <div className="feature-photo">{mp.photo ? <img src={img(mp.photo)} alt={mp.name_en} /> : <div className="ph">MP</div>}</div>
           <div>
@@ -118,7 +128,7 @@ export default async function Home() {
         </section>
 
         {latest.length > 0 && (
-          <section>
+          <section data-reveal>
             <div className="section-head">
               <h2>सांसद द्वारा किए गए कार्य / Work done</h2>
               <a className="more" href="/work">सभी देखें / See all →</a>
@@ -137,7 +147,7 @@ export default async function Home() {
           </section>
         )}
 
-        <section className="feature sponsor">
+        <section className="feature sponsor" data-reveal>
           <SalLeaf className="sal-leaf corner" rotate={-25} />
           <div className="feature-photo">{sponsor.photo ? <img src={img(sponsor.photo)} alt={sponsor.name_en} /> : <div className="ph">KM</div>}</div>
           <div>

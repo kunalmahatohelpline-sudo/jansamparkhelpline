@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Landscape } from "./art.js";
+import Reveal from "./reveal.js";
 import { Mukta, Rozha_One } from "next/font/google";
 
 const body = Mukta({ subsets: ["devanagari", "latin"], weight: ["400", "600", "800"], variable: "--font-body", display: "swap" });
@@ -95,6 +96,15 @@ export default async function RootLayout({ children }) {
             </div>
           </div>
         </footer>
+        <nav className="quickbar" aria-label="Quick help">
+          <a href="tel:112" className="q-sos">🚨<span>112</span></a>
+          <a href="/complaint">📝<span>शिकायत</span></a>
+          <a href="/numbers">📞<span>नंबर</span></a>
+          {process.env.WHATSAPP_PUBLIC_NUMBER
+            ? <a href={`https://wa.me/${process.env.WHATSAPP_PUBLIC_NUMBER}?text=Hi`} className="q-wa">💬<span>WhatsApp</span></a>
+            : <a href="/share">🔗<span>शेयर</span></a>}
+        </nav>
+        <Reveal />
       </body>
     </html>
   );
