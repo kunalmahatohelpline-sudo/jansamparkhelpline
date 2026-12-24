@@ -1,12 +1,14 @@
 # One-click setup on Render (render.com > New > Blueprint > pick this repository).
 # Creates the website + bot and a Postgres database in Singapore (closest region to India).
-# Plan names change over time: check render.com/pricing and adjust if Render rejects one.
+# The app's files are in the jan-sampark-helpline folder (rootDir below).
+# Plan IDs checked against render.com/docs/blueprint-spec on 23 Dec 2026.
 services:
   - type: web
     name: jan-sampark-helpline
     runtime: node
     region: singapore
-    plan: starter
+    plan: 0.5c-512mb   # $7/month. Use "free" to try it at no cost (sleeps when idle).
+    rootDir: jan-sampark-helpline
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /
@@ -40,4 +42,4 @@ services:
 databases:
   - name: jan-sampark-db
     region: singapore
-    plan: basic-256mb
+    plan: 0.1c-256mb   # $6/month. "free" also works but Render deletes free databases after a time limit.
