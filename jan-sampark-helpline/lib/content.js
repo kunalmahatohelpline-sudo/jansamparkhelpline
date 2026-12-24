@@ -39,6 +39,7 @@ export const DEFAULTS = {
     body: "",
   },
   work: { items: [] },
+  social: { facebook: "", instagram: "", x: "", youtube: "", whatsapp_channel: "", website: "" },
 };
 
 export async function getContent(key) {
@@ -58,3 +59,15 @@ export const paragraphs = (text) =>
     .filter(Boolean);
 
 export const img = (id) => (id ? `/img/${encodeURIComponent(id)}` : "");
+
+export const SOCIAL = [
+  ["facebook", "Facebook", "f"],
+  ["instagram", "Instagram", "◎"],
+  ["x", "X (Twitter)", "𝕏"],
+  ["youtube", "YouTube", "▶"],
+  ["whatsapp_channel", "WhatsApp Channel", "✆"],
+  ["website", "Website", "🌐"],
+];
+
+/** Only http(s) links are shown, so a typo or script link can never be rendered. */
+export const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/i.test(String(u || "").trim()) ? String(u).trim() : "");
