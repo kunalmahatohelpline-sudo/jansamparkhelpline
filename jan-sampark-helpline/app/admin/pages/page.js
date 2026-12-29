@@ -19,7 +19,7 @@ function PhotoPicker({ name, value, photos }) {
 export default async function Pages({ searchParams }) {
   const sp = await searchParams;
   const user = (await headers()).get("x-desk-user");
-  const [site, mp, sponsor, social, photos] = await Promise.all([getContent("site"), getContent("mp"), getContent("sponsor"), getContent("social"), getStore().listImages()]);
+  const [site, k, social, photos] = await Promise.all([getContent("site"), getContent("kunal"), getContent("social"), getStore().listImages()]);
   const Saved = ({ k }) => (sp?.saved === k ? <p className="ok">Saved. The live page is updated.</p> : null);
   return (
     <>
@@ -28,34 +28,28 @@ export default async function Pages({ searchParams }) {
         <h1>Page text</h1>
         <p className="muted">Upload photos first under <a href="/admin/photos">Photos</a>, then pick them here. Leave a blank line between paragraphs.</p>
 
-        <form action={savePage} className="stack card" id="mp">
-          <input type="hidden" name="key" value="mp" />
-          <h2>About the MP</h2><Saved k="mp" />
-          <label>Name (Hindi)<input name="name_hi" defaultValue={mp.name_hi} /></label>
-          <label>Name (English)<input name="name_en" defaultValue={mp.name_en} /></label>
-          <label>Role (Hindi)<input name="role_hi" defaultValue={mp.role_hi} /></label>
-          <label>Role (English)<input name="role_en" defaultValue={mp.role_en} /></label>
-          <PhotoPicker name="photo" value={mp.photo} photos={photos} />
-          <label>Introduction<textarea name="intro" rows={4} defaultValue={mp.intro} /></label>
-          <label>Full text<textarea name="body" rows={10} defaultValue={mp.body} /></label>
+        <form action={savePage} className="stack card" id="kunal">
+          <input type="hidden" name="key" value="kunal" />
+          <h2>About Kunal Mahato</h2><Saved k="kunal" />
+          <label>Name (Hindi)<input name="name_hi" defaultValue={k.name_hi} /></label>
+          <label>Name (English)<input name="name_en" defaultValue={k.name_en} /></label>
+          <label>Role (Hindi)<input name="role_hi" defaultValue={k.role_hi} /></label>
+          <label>Role (English)<input name="role_en" defaultValue={k.role_en} /></label>
+          <label>Tagline (Hindi)<input name="tagline_hi" defaultValue={k.tagline_hi} /></label>
+          <label>Tagline (English)<input name="tagline_en" defaultValue={k.tagline_en} /></label>
+          <label>Motto (Hindi)<input name="motto_hi" defaultValue={k.motto_hi} /></label>
+          <label>Motto (English)<input name="motto_en" defaultValue={k.motto_en} /></label>
+          <PhotoPicker name="photo" value={k.photo} photos={photos} />
+          <label>Short introduction (shown on the home page)<textarea name="intro" rows={4} defaultValue={k.intro} /></label>
+          <label>Life and journey<textarea name="body" rows={12} defaultValue={k.body} /></label>
           <label>Key facts (one per line: label | value)
-            <textarea name="facts" rows={5} defaultValue={(mp.facts || []).map((f) => `${f.label} | ${f.value}`).join("\n")} />
+            <textarea name="facts" rows={5} defaultValue={(k.facts || []).map((f) => `${f.label} | ${f.value}`).join("\n")} />
           </label>
-          <label>Source line<input name="facts_source" defaultValue={mp.facts_source} /></label>
-          <button>Save MP page</button>
-        </form>
-
-        <form action={savePage} className="stack card" id="sponsor">
-          <input type="hidden" name="key" value="sponsor" />
-          <h2>About Kunal Mahato (sponsor)</h2><Saved k="sponsor" />
-          <label>Name (Hindi)<input name="name_hi" defaultValue={sponsor.name_hi} /></label>
-          <label>Name (English)<input name="name_en" defaultValue={sponsor.name_en} /></label>
-          <label>Role (Hindi)<input name="role_hi" defaultValue={sponsor.role_hi} /></label>
-          <label>Role (English)<input name="role_en" defaultValue={sponsor.role_en} /></label>
-          <PhotoPicker name="photo" value={sponsor.photo} photos={photos} />
-          <label>Short introduction (shown on the home page)<textarea name="intro" rows={3} defaultValue={sponsor.intro} /></label>
-          <label>Life and journey<textarea name="body" rows={12} defaultValue={sponsor.body} /></label>
-          <button>Save sponsor page</button>
+          <label>What he stands for (one per line: icon | title | text)
+            <textarea name="pillars" rows={5} defaultValue={(k.pillars || []).map((p) => `${p.icon} | ${p.title} | ${p.text}`).join("\n")} />
+          </label>
+          <label>Family note (one short line at the end of the About page)<input name="family_note" defaultValue={k.family_note} /></label>
+          <button>Save About Kunal</button>
         </form>
 
         <form action={savePage} className="stack card" id="social">
@@ -76,7 +70,7 @@ export default async function Pages({ searchParams }) {
           <label>Tagline (Hindi)<input name="tagline_hi" defaultValue={site.tagline_hi} /></label>
           <label>Tagline (English)<input name="tagline_en" defaultValue={site.tagline_en} /></label>
           <PhotoPicker name="hero_photo" value={site.hero_photo} photos={photos} />
-          <label>Footer note<textarea name="footer_note" rows={3} defaultValue={site.footer_note} /></label>
+          <label>Footer note<textarea name="footer" rows={3} defaultValue={site.footer} /></label>
           <button>Save home page</button>
         </form>
       </main>
