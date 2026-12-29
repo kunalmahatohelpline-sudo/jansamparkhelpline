@@ -15,7 +15,7 @@ export default async function Updates() {
       <section className="page-hero">
         <div className="wrap">
           <h1>सूचनाएं और कार्यक्रम</h1>
-          <p className="lead">Updates, alerts and upcoming events from the MP's office</p>
+          <p className="lead">Updates, alerts and upcoming events from Kunal Mahato's team</p>
           <div className="hero-actions">
             {wa && <a className="btn wa" href={`https://wa.me/${wa}?text=JOIN`}>WhatsApp पर सूचना पाएं / Get updates on WhatsApp</a>}
             {links.map(([u, label, icon]) => <a key={u} className="btn ghost" href={u} target="_blank" rel="noopener">{icon} {label}</a>)}
