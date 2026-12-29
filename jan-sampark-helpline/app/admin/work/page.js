@@ -7,17 +7,17 @@ import AdminNav from "../nav.js";
 export default async function WorkAdmin({ searchParams }) {
   const sp = await searchParams;
   const user = (await headers()).get("x-desk-user");
-  const [work, photos] = await Promise.all([getContent("work"), getStore().listImages()]);
+  const [work, photos] = await Promise.all([getContent("initiatives"), getStore().listImages()]);
   return (
     <>
       <AdminNav user={user} active="/admin/work" />
       <main className="wrap narrow">
-        <h1>Work done by the MP</h1>
-        {sp?.added && <p className="ok">Added. It is now on the Work done page.</p>}
+        <h1>Kunal Mahato's initiatives</h1>
+        {sp?.added && <p className="ok">Added. It is now on the Initiatives page.</p>}
         {sp?.error && <p className="error">Please give a title.</p>}
         <form action={addWork} className="stack card">
-          <h2>Add a work</h2>
-          <label>Title<input name="title" required maxLength={200} placeholder="e.g. New road from Potka to Haldipokhar" /></label>
+          <h2>Add an initiative</h2>
+          <label>Title<input name="title" required maxLength={200} placeholder="e.g. Football kits for Potka youth club" /></label>
           <label>Date or year<input name="date" maxLength={40} placeholder="e.g. March 2025" /></label>
           <label>Area / place<input name="area" maxLength={100} placeholder="e.g. Potka block" /></label>
           <label>Description<textarea name="description" rows={5} /></label>
@@ -27,7 +27,7 @@ export default async function WorkAdmin({ searchParams }) {
               {photos.map((p) => <option key={p.id} value={p.id}>{p.name || p.id}</option>)}
             </select>
           </label>
-          <button>Add work</button>
+          <button>Add initiative</button>
         </form>
         {(work.items || []).map((w) => (
           <article key={w.id} className="card row">
