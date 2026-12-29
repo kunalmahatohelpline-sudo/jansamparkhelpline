@@ -6,7 +6,7 @@ import PrintButton from "./print.js";
 export const metadata = { title: "Share · Jan Sampark Helpline" };
 
 export default async function Share() {
-  const [site, mp, url] = await Promise.all([getContent("site"), getContent("mp"), siteUrl()]);
+  const [site, k, url] = await Promise.all([getContent("site"), getContent("kunal"), siteUrl()]);
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const shareText = `${site.title_hi} / ${site.title_en}\n${site.tagline_hi}\n${url}`;
   const clean = url.replace(/^https?:\/\//, "");
@@ -36,7 +36,7 @@ export default async function Share() {
           {wa && <li>💬 WhatsApp: +{wa}</li>}
         </ul>
         <p className="poster-sos">🚨 आपातकाल 112 · एम्बुलेंस 108</p>
-        <p className="poster-foot">{mp.name_hi} · {mp.role_hi}</p>
+        <p className="poster-foot">{k.name_hi} की पहल · An initiative by {k.name_en}</p>
         <div className="sohrai" aria-hidden="true" />
       </section>
     </main>
