@@ -10,6 +10,37 @@ export const DEFAULTS = {
     hero_photo: "",
     footer_note:
       "Public helpline run by the office of MP Bidyut Baran Mahato, sponsored by Kunal Mahato. Not an official Government of India or Government of Jharkhand website.",
+    footer:
+      "Jan Sampark Helpline is an initiative of Kunal Mahato for the people of East Singhbhum. Not an official Government of India or Government of Jharkhand website.",
+  },
+  // The person the helpline is about. Facts below come from Kunal Mahato's team (29 Dec 2026); do not add others without them.
+  kunal: {
+    name_hi: "कुणाल महतो",
+    name_en: "Kunal Mahato",
+    role_hi: "समाजसेवी · युवा नेता · उद्यमी",
+    role_en: "Social activist · Youth leader · Entrepreneur",
+    motto_hi: "मेरे लिए राजनीति सिर्फ सेवा है।",
+    motto_en: "For me, politics is only service.",
+    tagline_hi: "नई पीढ़ी, AI से जुड़ती हुई",
+    tagline_en: "Next generation, connecting through AI",
+    photo: "",
+    intro:
+      "कुणाल महतो तकनीक और AI के ज़रिए पूर्वी सिंहभूम के हर नागरिक को सही मदद से जोड़ना चाहते हैं।\nKunal Mahato wants to use technology and AI to connect every citizen of East Singhbhum with the right help.",
+    body:
+      "कुणाल ने लोयोला स्कूल, जमशेदपुर से पढ़ाई की और KIIT, भुवनेश्वर से मैकेनिकल इंजीनियरिंग में बी.टेक किया।\nKunal studied at Loyola School, Jamshedpur, and earned a B.Tech in Mechanical Engineering from KIIT, Bhubaneswar.\n\nखेल उनके जीवन का अहम हिस्सा है। उन्हें खेलना पसंद है और वे हर खिलाड़ी को आगे बढ़ाने और उसकी मदद करने में लगे रहते हैं।\nSport is a big part of his life. He loves to play, and works to promote and support every athlete.\n\nजन संपर्क हेल्पलाइन उनकी पहल है: WhatsApp और इस वेबसाइट से कोई भी नागरिक अपने क्षेत्र के ज़रूरी नंबर पा सकता है, शिकायत दर्ज कर सकता है और सरकारी योजनाओं की जानकारी ले सकता है।\nJan Sampark Helpline is his initiative: through WhatsApp and this website, any citizen can find the right numbers for their area, file a complaint and learn about government schemes.",
+    facts: [
+      { label: "School", value: "Loyola School, Jamshedpur" },
+      { label: "College", value: "KIIT, Bhubaneswar" },
+      { label: "Degree", value: "B.Tech, Mechanical" },
+      { label: "Passion", value: "Sports and athletes" },
+    ],
+    pillars: [
+      { icon: "🤝", title: "सेवा / Service", text: "हर नागरिक की मदद, एक संदेश पर। / Help for every citizen, one message away." },
+      { icon: "🤖", title: "तकनीक और AI / Technology and AI", text: "WhatsApp और AI से सही जानकारी, सही व्यक्ति तक। / The right information to the right person, through WhatsApp and AI." },
+      { icon: "🏅", title: "खेल / Sports", text: "हर खिलाड़ी को आगे बढ़ाना और उसकी मदद करना। / Promoting and supporting every athlete." },
+      { icon: "🌱", title: "युवा / Youth", text: "नई पीढ़ी को साथ लेकर झारखंड का भविष्य। / Building Jharkhand's future with the next generation." },
+    ],
+    family_note: "Kunal is the son of Bidyut Baran Mahato, Member of Parliament for Jamshedpur.",
   },
   mp: {
     name_hi: "श्री बिद्युत बरण महतो",
@@ -39,7 +70,13 @@ export const DEFAULTS = {
     body: "",
   },
   work: { items: [] },
-  social: { facebook: "", instagram: "", x: "", youtube: "", whatsapp_channel: "", website: "" },
+  initiatives: { items: [] },
+  social: {
+    facebook: "https://www.facebook.com/kunalkmahato1",
+    instagram: "https://www.instagram.com/kunalkmahato",
+    x: "https://x.com/kunalkmahato",
+    youtube: "", whatsapp_channel: "", website: "",
+  },
 };
 
 export async function getContent(key) {
@@ -49,7 +86,9 @@ export async function getContent(key) {
   } catch (e) {
     console.error("content load failed", e);
   }
-  return { ...DEFAULTS[key], ...(saved || {}) };
+  // Social links saved blank before the defaults existed would hide Kunal's pages; keep the default then.
+  const kept = Object.fromEntries(Object.entries(saved || {}).filter(([, v]) => !(key === "social" && v === "")));
+  return { ...DEFAULTS[key], ...kept };
 }
 
 export const paragraphs = (text) =>

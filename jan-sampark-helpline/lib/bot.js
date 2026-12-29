@@ -37,6 +37,7 @@ export function welcomeText() {
   const lines = [
     `🙏 *${NAME()}*`,
     "पूर्वी सिंहभूम (East Singhbhum)",
+    "कुणाल महतो की पहल / An initiative by Kunal Mahato",
     "",
     "🚨 जान का खतरा हो तो तुरंत *112* पर कॉल करें। एम्बुलेंस: *108*",
     "If life is in danger, call *112* now. Ambulance: *108*",
