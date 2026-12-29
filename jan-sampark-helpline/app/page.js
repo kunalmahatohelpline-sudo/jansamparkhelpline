@@ -1,5 +1,5 @@
-// Home page: hero, quick actions, MP and sponsor, latest work.
-import { getContent, img, paragraphs } from "../lib/content.js";
+// Home page: hero, quick actions, Kunal Mahato, initiatives, Jharkhand photos.
+import { getContent, img, paragraphs, SOCIAL, safeUrl } from "../lib/content.js";
 import { Landscape, SalLeaf } from "./art.js";
 import { STATEWIDE } from "../lib/directory.js";
 import { getStore } from "../lib/store.js";
@@ -7,7 +7,8 @@ import { availablePhotos, hasPhoto } from "../lib/gallery.js";
 import { SohraiPanel, SohraiFrieze } from "./sohrai.js";
 
 export default async function Home() {
-  const [site, mp, sponsor, work] = await Promise.all(["site", "mp", "sponsor", "work"].map(getContent));
+  const [site, k, work, social] = await Promise.all(["site", "kunal", "initiatives", "social"].map(getContent));
+  const links = SOCIAL.map(([key, label, icon]) => [safeUrl(social[key]), label, icon]).filter(([u]) => u);
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const latest = (work.items || []).slice(0, 3);
   const photos = availablePhotos();
@@ -24,16 +25,17 @@ export default async function Home() {
             <h1>{site.title_hi}</h1>
             <p className="hero-tag">{site.tagline_hi}</p>
             <p className="hero-tag en">{site.tagline_en}</p>
+            <p className="hero-by">{k.name_hi} की पहल · An initiative by {k.name_en}</p>
             <div className="hero-actions">
               <a className="btn primary" href="/complaint">📝 शिकायत दर्ज करें / File a complaint</a>
               {wa && <a className="btn wa" href={`https://wa.me/${wa}?text=Hi`}>WhatsApp</a>}
               <a className="btn ghost" href="/numbers">📞 ज़रूरी नंबर / Numbers</a>
             </div>
           </div>
-          {mp.photo && (
+          {k.photo && (
             <figure className="hero-photo">
-              <img src={img(mp.photo)} alt={mp.name_en} />
-              <figcaption>{mp.name_hi}<small>{mp.role_hi}</small></figcaption>
+              <img src={img(k.photo)} alt={k.name_en} />
+              <figcaption>{k.name_hi}<small>{k.tagline_hi}</small></figcaption>
             </figure>
           )}
         </div>
@@ -75,7 +77,7 @@ export default async function Home() {
             ["/complaint", "📝", "शिकायत", "File and track a complaint. It goes to the nearest police station or office."],
             ["/numbers", "📞", "ज़रूरी नंबर", "Police, hospitals and block offices for your area."],
             ["/schemes", "📘", "सरकारी योजनाएं", "State and central schemes: who can apply and how."],
-            ["/suggestions", "💡", "सुझाव दें", "Tell the MP's office what your area needs."],
+            ["/suggestions", "💡", "सुझाव दें", "Tell Kunal Mahato's team what your area needs."],
           ].map(([href, icon, hi, en]) => (
             <a key={href} className="tile" href={href}>
               <span className="tile-icon">{icon}</span>
@@ -86,6 +88,24 @@ export default async function Home() {
         </section>
 
 
+        <section className="feature sponsor" data-reveal>
+          <SalLeaf className="sal-leaf corner" rotate={-25} />
+          <div className="feature-photo">{k.photo ? <img src={img(k.photo)} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
+          <div>
+            <p className="eyebrow">{k.role_hi} / {k.role_en}</p>
+            <h2>{k.name_hi} / {k.name_en}</h2>
+            <p className="tagline">✨ {k.tagline_hi} / {k.tagline_en}</p>
+            {k.motto_hi && <p className="motto-line">“{k.motto_hi}” <span>{k.motto_en}</span></p>}
+            {paragraphs(k.intro).slice(0, 1).map((p) => <p key={p} className="pre">{p}</p>)}
+            {links.length > 0 && (
+              <p className="social big">
+                {links.map(([u, label, icon]) => <a key={u} href={u} target="_blank" rel="noopener" title={label} aria-label={label}>{icon}</a>)}
+              </p>
+            )}
+            <a className="more" href="/about">और जानें / Know more →</a>
+          </div>
+        </section>
+
         <SohraiFrieze />
 
         <section className="area art-host" data-reveal>
@@ -94,8 +114,8 @@ export default async function Home() {
           <div>
             <p className="eyebrow">हमारा क्षेत्र / Our area</p>
             <h2>पूर्वी सिंहभूम, झारखंड</h2>
-            <p>जमशेदपुर लोकसभा क्षेत्र पूर्वी सिंहभूम ज़िले में, झारखंड के दक्षिण-पूर्व कोने पर है। यह हेल्पलाइन ज़िले के हर प्रखंड और थाना क्षेत्र के नागरिकों के लिए है।</p>
-            <p className="muted">Jamshedpur Lok Sabha seat lies in East Singhbhum district, in the south-east corner of Jharkhand. The helpline serves every block and police station area of the district.</p>
+            <p>पूर्वी सिंहभूम ज़िला झारखंड के दक्षिण-पूर्व कोने पर है, और जमशेदपुर इसका केंद्र है। यह हेल्पलाइन ज़िले के हर प्रखंड और थाना क्षेत्र के नागरिकों के लिए है।</p>
+            <p className="muted">East Singhbhum district lies in the south-east corner of Jharkhand, with Jamshedpur at its heart. The helpline serves every block and police station area of the district.</p>
             <a className="more" href="/numbers">अपने क्षेत्र के नंबर / Numbers for your area →</a>
             {showMap && <p className="credit">Map: Wikimedia Commons, CC BY-SA</p>}
           </div>
@@ -115,22 +135,12 @@ export default async function Home() {
 
         <SohraiFrieze />
 
-        <section className="feature" data-reveal>
-          <SalLeaf className="sal-leaf corner" rotate={-25} />
-          <div className="feature-photo">{mp.photo ? <img src={img(mp.photo)} alt={mp.name_en} /> : <div className="ph">MP</div>}</div>
-          <div>
-            <p className="eyebrow">हमारे सांसद / Our MP</p>
-            <h2>{mp.name_hi}</h2>
-            <p className="muted">{mp.role_hi} · {mp.role_en}</p>
-            {paragraphs(mp.intro).slice(0, 1).map((p) => <p key={p}>{p}</p>)}
-            <a className="more" href="/about-mp">और पढ़ें / Read more →</a>
-          </div>
-        </section>
+
 
         {latest.length > 0 && (
           <section data-reveal>
             <div className="section-head">
-              <h2>सांसद द्वारा किए गए कार्य / Work done</h2>
+              <h2>पहल / Initiatives</h2>
               <a className="more" href="/work">सभी देखें / See all →</a>
             </div>
             <div className="work-grid">
@@ -147,16 +157,6 @@ export default async function Home() {
           </section>
         )}
 
-        <section className="feature sponsor" data-reveal>
-          <SalLeaf className="sal-leaf corner" rotate={-25} />
-          <div className="feature-photo">{sponsor.photo ? <img src={img(sponsor.photo)} alt={sponsor.name_en} /> : <div className="ph">KM</div>}</div>
-          <div>
-            <p className="eyebrow">{sponsor.role_hi} / {sponsor.role_en}</p>
-            <h2>{sponsor.name_hi}</h2>
-            {sponsor.intro ? <p>{sponsor.intro}</p> : <p className="muted">यह हेल्पलाइन {sponsor.name_hi} के सहयोग से चल रही है।</p>}
-            <a className="more" href="/sponsor">और पढ़ें / Read more →</a>
-          </div>
-        </section>
       </div>
     </main>
   );

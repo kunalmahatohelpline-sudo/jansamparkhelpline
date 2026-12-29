@@ -14,7 +14,7 @@ export const metadata = {
   metadataBase: new URL(process.env.PUBLIC_URL || "https://jan-sampark-helpline.onrender.com"),
   icons: { icon: "/logo.svg" },
   title: process.env.HELPLINE_NAME || "Jan Sampark Helpline",
-  description: "East Singhbhum helpline numbers, complaints, suggestions and government schemes",
+  description: "An initiative by Kunal Mahato: East Singhbhum helpline numbers, complaints, suggestions and government schemes",
 };
 
 const NAV = [
@@ -22,9 +22,7 @@ const NAV = [
   ["/numbers", "ज़रूरी नंबर", "Numbers"],
   ["/complaint", "शिकायत", "Complaint"],
   ["/schemes", "योजनाएं", "Schemes"],
-  ["/about-mp", "सांसद", "About MP"],
-  ["/work", "कार्य", "Work done"],
-  ["/sponsor", "प्रायोजक", "Sponsor"],
+  ["/about", "कुणाल महतो", "About Kunal"],
   ["/updates", "सूचनाएं", "Updates"],
   ["/suggestions", "सुझाव", "Suggestions"],
   ["/share", "शेयर", "Share / QR"],
@@ -32,7 +30,9 @@ const NAV = [
 
 export default async function RootLayout({ children }) {
   const site = await getContent("site");
-  const mp = await getContent("mp");
+  const kunal = await getContent("kunal");
+  const initiatives = await getContent("initiatives");
+  const nav = (initiatives.items || []).length ? [...NAV.slice(0, 5), ["/work", "पहल", "Initiatives"], ...NAV.slice(5)] : NAV;
   const social = await getContent("social");
   const links = SOCIAL.map(([k, label, icon]) => [safeUrl(social[k]), label, icon]).filter(([u]) => u);
   let alert = null;
@@ -49,13 +49,13 @@ export default async function RootLayout({ children }) {
             <img src="/logo.svg" alt="" className="brand-logo" width="52" height="52" />
             <span>
               <strong>{site.title_hi}</strong>
-              <small>{site.title_en} · {mp.role_en}</small>
+              <small>{site.title_en} · {kunal.name_hi} की पहल / An initiative by {kunal.name_en}</small>
             </span>
           </a>
           <a className="sos-pill" href="tel:112">🚨 112</a>
         </header>
         <nav className="sitenav">
-          {NAV.map(([href, hi, en]) => (
+          {nav.map(([href, hi, en]) => (
             <a key={href} href={href}><span>{hi}</span><small>{en}</small></a>
           ))}
         </nav>
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }) {
             <div className="foot-grid">
               <div>
                 <strong>{site.title_hi} / {site.title_en}</strong>
-                <p>{site.footer_note}</p>
+                <p>{site.footer}</p>
               </div>
               <div>
                 <strong>सरकारी पोर्टल / Official portals</strong>

@@ -268,3 +268,34 @@ a { color:#2f6b33; }
 html, body { overflow-x:clip; }
 .gallery figure.long { grid-column:span 2; }
 .prose { max-width:760px; padding-top:28px; padding-bottom:20px; } .prose h2 { margin-top:26px; } .prose li { margin:6px 0; }
+
+/* Kunal Mahato pages (v6) */
+.pre { white-space:pre-line; }
+.tagline { font-weight:700; color:var(--ochre); margin:6px 0 10px; }
+.page-hero .tagline { color:#ffe2a8; }
+.hero-by { margin-top:10px; font-weight:700; color:#ffd58a; }
+.social.big { display:flex; gap:10px; margin:12px 0; }
+.social.big a { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--forest); color:#fff; text-decoration:none; font-weight:800; font-size:1.1rem; }
+.page-hero .social.big a { background:rgba(255,255,255,.18); }
+.family-note { margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted); }
+
+/* v6b: Kunal's look (saffron, service, youth) */
+.page-hero.kunal-hero { background:linear-gradient(160deg,#4a1d0c 0%,#9c3d12 45%,#e07b1f 85%,#f4a640 100%); }
+.page-hero.kunal-hero h1 { font-size:clamp(2.2rem,5vw,3.4rem); letter-spacing:.5px; }
+.page-hero.kunal-hero .profile-photo, .page-hero.kunal-hero .profile-photo .ph { border-radius:50%; }
+.page-hero.kunal-hero .profile-photo { box-shadow:0 0 0 6px rgba(255,214,140,.35), 0 18px 40px rgba(0,0,0,.35); }
+.motto { background:#fff6e8; border-top:4px solid #e07b1f; border-bottom:1px solid var(--line); padding:34px 0; text-align:center; }
+.motto blockquote { margin:0 auto; max-width:760px; }
+.motto-hi { font-family:"Rozha One",serif; font-size:clamp(1.6rem,4vw,2.4rem); color:#9c3d12; margin:0; line-height:1.3; }
+.motto-en { font-size:1.15rem; font-style:italic; color:var(--ink); margin:8px 0 10px; }
+.motto cite { font-style:normal; font-weight:700; color:var(--muted); font-size:.95rem; }
+.pillars { padding-top:34px; padding-bottom:6px; }
+.pillars h2, .narrow-read > h2 { text-align:center; margin-bottom:18px; }
+.narrow-read > h2 { margin-top:34px; }
+.pillar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+.pillar { background:#fffdf8; border:1px solid var(--line); border-top:4px solid #e07b1f; border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(90,40,10,.06); }
+.pillar:nth-child(2) { border-top-color:var(--forest); } .pillar:nth-child(3) { border-top-color:#1f5fa8; } .pillar:nth-child(4) { border-top-color:#3f7d3a; }
+.pillar .pi { font-size:1.9rem; } .pillar h3 { margin:8px 0 6px; font-size:1.08rem; } .pillar p { margin:0; color:var(--muted); font-size:.95rem; }
+.motto-line { font-family:"Rozha One",serif; color:#9c3d12; font-size:1.25rem; margin:4px 0 10px; }
+.motto-line span { display:block; font-family:inherit; font-size:.95rem; font-style:italic; color:var(--muted); font-family:"Mukta",sans-serif; }
+.page-hero.kunal-hero .profile-photo img, .page-hero.kunal-hero .profile-photo .ph { width:200px; height:200px; border-radius:50%; }

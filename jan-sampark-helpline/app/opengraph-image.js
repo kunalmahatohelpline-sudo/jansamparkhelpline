@@ -19,6 +19,7 @@ export default async function Image() {
           <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.05 }}>Jan Sampark Helpline</div>
           <div style={{ fontSize: 36, marginTop: 18, color: "#ffe2a8" }}>East Singhbhum · Jamshedpur</div>
           <div style={{ fontSize: 26, marginTop: 30, opacity: 0.92 }}>Complaints · Helpline numbers · Government schemes</div>
+          <div style={{ fontSize: 28, marginTop: 22, color: "#ffe2a8" }}>An initiative by Kunal Mahato</div>
         </div>
       </div>
     ),
