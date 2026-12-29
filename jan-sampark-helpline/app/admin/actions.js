@@ -31,10 +31,10 @@ export async function logout() {
   redirect("/admin/login");
 }
 
-/** Saves the text fields of one page (site, mp, sponsor). */
+/** Saves the text fields of one page (site, kunal, social). */
 export async function savePage(formData) {
   const key = str(formData, "key", 20);
-  if (!["site", "mp", "sponsor", "social"].includes(key)) return;
+  if (!["site", "kunal", "social"].includes(key)) return;
   const current = await getContent(key);
   const next = { ...current };
   for (const field of Object.keys(DEFAULTS[key])) {
@@ -44,6 +44,13 @@ export async function savePage(formData) {
         const [label, ...rest] = l.split("|");
         return { label: label.trim(), value: rest.join("|").trim() };
       }).filter((f) => f.label && f.value);
+    } else if (field === "pillars") {
+      if (!formData.has("pillars")) continue;
+      const lines = str(formData, "pillars", 3000).split("\n").map((l) => l.trim()).filter(Boolean);
+      next.pillars = lines.map((l) => {
+        const [icon, title, ...rest] = l.split("|").map((x) => x.trim());
+        return { icon, title, text: rest.join(" | ") };
+      }).filter((p) => p.title);
     } else if (key === "social" && formData.has(field)) {
       next[field] = safeUrl(str(formData, field, 300));
     } else if (formData.has(field)) {
@@ -77,7 +84,7 @@ export async function deletePhoto(formData) {
 export async function addWork(formData) {
   const title = str(formData, "title", 200);
   if (!title) redirect("/admin/work?error=1");
-  const work = await getContent("work");
+  const work = await getContent("initiatives");
   const item = {
     id: Date.now().toString(36),
     title,
@@ -86,15 +93,15 @@ export async function addWork(formData) {
     description: str(formData, "description", 5000),
     photo: str(formData, "photo", 40),
   };
-  await getStore().setContent("work", { items: [item, ...(work.items || [])] }, await who());
+  await getStore().setContent("initiatives", { items: [item, ...(work.items || [])] }, await who());
   revalidatePath("/", "layout");
   redirect("/admin/work?added=1");
 }
 
 export async function deleteWork(formData) {
   const id = str(formData, "id", 40);
-  const work = await getContent("work");
-  await getStore().setContent("work", { items: (work.items || []).filter((i) => i.id !== id) }, await who());
+  const work = await getContent("initiatives");
+  await getStore().setContent("initiatives", { items: (work.items || []).filter((i) => i.id !== id) }, await who());
   revalidatePath("/", "layout");
 }
 
