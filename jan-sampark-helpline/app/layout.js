@@ -1,9 +1,10 @@
 import "./globals.css";
 import { Landscape } from "./art.js";
 import Reveal from "./reveal.js";
-import { Mukta, Rozha_One } from "next/font/google";
+import { Mukta, Rozha_One, Oswald } from "next/font/google";
 
 const body = Mukta({ subsets: ["devanagari", "latin"], weight: ["400", "600", "800"], variable: "--font-body", display: "swap" });
+const head = Oswald({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-head", display: "swap" });
 const display = Rozha_One({ subsets: ["devanagari", "latin"], weight: "400", variable: "--font-display", display: "swap" });
 import { getContent, img, SOCIAL, safeUrl } from "../lib/content.js";
 import { getStore } from "../lib/store.js";
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }) {
       .find((a) => a.kind === "Alert" && Date.now() - new Date(a.created_at).getTime() < 3 * 24 * 3600 * 1000);
   } catch {}
   return (
-    <html lang="hi" className={`${body.variable} ${display.variable}`}>
+    <html lang="hi" className={`${body.variable} ${display.variable} ${head.variable}`}>
       <body>
         <div className="sohrai" aria-hidden="true" />
         <header className="masthead">

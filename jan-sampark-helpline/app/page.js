@@ -3,7 +3,7 @@ import { getContent, img, paragraphs, SOCIAL, safeUrl } from "../lib/content.js"
 import { Landscape, SalLeaf } from "./art.js";
 import { STATEWIDE } from "../lib/directory.js";
 import { getStore } from "../lib/store.js";
-import { availablePhotos, hasPhoto, kunalPhotoSrc } from "../lib/gallery.js";
+import { availablePhotos, hasPhoto, kunalPhotoSrc, kunalMoments } from "../lib/gallery.js";
 import { SohraiPanel, SohraiFrieze } from "./sohrai.js";
 
 export default async function Home() {
@@ -13,35 +13,42 @@ export default async function Home() {
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const latest = (work.items || []).slice(0, 3);
   const photos = availablePhotos();
+  const moments = kunalMoments();
+  const heroBg = hasPhoto("/photos/kunal-hall.jpg") ? "/photos/kunal-hall.jpg" : site.hero_photo ? img(site.hero_photo) : null;
   const heroPhoto = site.hero_photo ? img(site.hero_photo) : hasPhoto("/photos/sunset-falls.jpg") ? "/photos/sunset-falls.jpg" : null;
   const showMap = hasPhoto("/photos/jharkhand-map.jpg");
   let news = [];
   try { news = await getStore().listAnnouncements({ limit: 3 }); } catch {}
   return (
     <main>
-      <section className={heroPhoto ? "hero photo" : "hero"} style={heroPhoto ? { "--hero": `url(${heroPhoto})` } : undefined}>
-        <div className="wrap hero-inner">
-          <div>
-            <p className="eyebrow">पूर्वी सिंहभूम · जमशेदपुर · East Singhbhum</p>
-            <h1>{site.title_hi}</h1>
-            <p className="hero-tag">{site.tagline_hi}</p>
-            <p className="hero-tag en">{site.tagline_en}</p>
-            <p className="hero-by">{k.name_hi} की पहल · An initiative by {k.name_en}</p>
+      <section className="khero" style={heroBg ? { "--khero": `url(${heroBg})` } : undefined}>
+        <div className="wrap khero-inner">
+          <div className="khero-text">
+            <p className="khero-eyebrow">{site.title_hi} · {site.title_en}</p>
+            <h1>{k.name_hi}</h1>
+            <p className="khero-en">{k.name_en}</p>
+            <p className="khero-role">{k.role_hi}</p>
+            {k.motto_hi && <p className="khero-motto">“{k.motto_hi}”<span>{k.motto_en}</span></p>}
             <div className="hero-actions">
-              <a className="btn primary" href="/complaint">📝 शिकायत दर्ज करें / File a complaint</a>
-              {wa && <a className="btn wa" href={`https://wa.me/${wa}?text=Hi`}>WhatsApp</a>}
-              <a className="btn ghost" href="/numbers">📞 ज़रूरी नंबर / Numbers</a>
+              <a className="btn primary big" href="/complaint">📝 शिकायत दर्ज करें</a>
+              {wa && <a className="btn wa big" href={`https://wa.me/${wa}?text=Hi`}>💬 WhatsApp</a>}
+              <a className="btn light big" href="/about">कुणाल के बारे में →</a>
             </div>
+            {links.length > 0 && (
+              <p className="social big">
+                {links.map(([u, label, icon]) => <a key={u} href={u} target="_blank" rel="noopener" title={label} aria-label={label}>{icon}</a>)}
+              </p>
+            )}
           </div>
-          {k.photo && (
-            <figure className="hero-photo">
-              <img src={img(k.photo)} alt={k.name_en} />
-              <figcaption>{k.name_hi}<small>{k.tagline_hi}</small></figcaption>
+          {kphoto && (
+            <figure className="khero-photo">
+              <img src={kphoto} alt={k.name_en} />
             </figure>
           )}
         </div>
-        <div className="sun-glow" aria-hidden="true" />
-        <Landscape />
+        <div className="khero-band">
+          <div className="wrap">✨ {k.tagline_hi} · {k.tagline_en}</div>
+        </div>
       </section>
 
       <div className="wrap">
@@ -89,23 +96,41 @@ export default async function Home() {
         </section>
 
 
-        <section className="feature sponsor" data-reveal>
-          <SalLeaf className="sal-leaf corner" rotate={-25} />
-          <div className="feature-photo">{kphoto ? <img src={kphoto} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
-          <div>
-            <p className="eyebrow">{k.role_hi} / {k.role_en}</p>
-            <h2>{k.name_hi} / {k.name_en}</h2>
-            <p className="tagline">✨ {k.tagline_hi} / {k.tagline_en}</p>
-            {k.motto_hi && <p className="motto-line">“{k.motto_hi}” <span>{k.motto_en}</span></p>}
-            {paragraphs(k.intro).slice(0, 1).map((p) => <p key={p} className="pre">{p}</p>)}
-            {links.length > 0 && (
-              <p className="social big">
-                {links.map(([u, label, icon]) => <a key={u} href={u} target="_blank" rel="noopener" title={label} aria-label={label}>{icon}</a>)}
-              </p>
-            )}
-            <a className="more" href="/about">और जानें / Know more →</a>
+      </div>
+
+      {moments.length > 0 && (
+        <section className="people-band" data-reveal>
+          <div className="wrap">
+            <p className="band-eyebrow">जनता के बीच</p>
+            <h2>WITH THE PEOPLE</h2>
+            <div className="people-grid">
+              {moments.slice(0, 5).map((m, i) => (
+                <figure key={m.src} className={i === 0 ? "big" : undefined}>
+                  <img src={m.src} alt={m.en} loading="lazy" />
+                  <figcaption>{m.hi}<small>{m.en}</small></figcaption>
+                </figure>
+              ))}
+            </div>
+            <a className="btn primary big" href="/about">सभी झलकियां देखें / See all moments →</a>
           </div>
         </section>
+      )}
+
+      <section className="stand-band" data-reveal>
+        <div className="wrap">
+          <p className="band-eyebrow">किसके लिए खड़े हैं</p>
+          <h2>WHAT KUNAL STANDS FOR</h2>
+          <div className="stand-grid">
+            {(k.pillars || []).map((p) => (
+              <div key={p.title} className="stand"><span>{p.icon}</span><h3>{p.title}</h3><p>{p.text}</p></div>
+            ))}
+          </div>
+          {paragraphs(k.intro).slice(0, 1).map((p) => <p key={p} className="stand-intro pre">{p}</p>)}
+          <a className="more" href="/about">और जानें / Know more →</a>
+        </div>
+      </section>
+
+      <div className="wrap">
 
         <SohraiFrieze />
 
