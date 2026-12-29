@@ -11,7 +11,7 @@ export default function Privacy() {
       <p className="muted">Last updated: 24 December 2026</p>
 
       <h2>हम कौन हैं / Who we are</h2>
-      <p>यह हेल्पलाइन जमशेदपुर के सांसद कार्यालय द्वारा चलाई जाती है। / This helpline is run by the office of the Member of Parliament, Jamshedpur.</p>
+      <p>जन संपर्क हेल्पलाइन कुणाल महतो की पहल है और उनकी टीम इसे चलाती है। / Jan Sampark Helpline is an initiative of Kunal Mahato and is run by his team.</p>
 
       <h2>हम क्या जानकारी लेते हैं / What we collect</h2>
       <ul>
@@ -24,7 +24,7 @@ export default function Privacy() {
       <p>केवल आपकी शिकायत पर काम करने, आपको जवाब देने, सही थाना या कार्यालय तक पहुंचाने, और (अगर आपने JOIN किया है) सूचनाएं भेजने के लिए। हम आपकी जानकारी किसी और काम के लिए इस्तेमाल नहीं करते और बेचते नहीं हैं। / Only to act on your complaint, reply to you, pass it to the right police station or office, and (if you sent JOIN) send you updates. We do not use your data for any other purpose and never sell it.</p>
 
       <h2>कौन देख सकता है / Who can see it</h2>
-      <p>सांसद कार्यालय की हेल्पलाइन टीम। ज़रूरत होने पर संबंधित थाना या सरकारी कार्यालय को आपकी शिकायत भेजी जाती है। / The MP office's helpline team. When needed, your complaint is shared with the police station or government office concerned. WhatsApp messages pass through Meta (WhatsApp). Data is stored on secure servers (Render, Singapore).</p>
+      <p>कुणाल महतो की हेल्पलाइन टीम। ज़रूरत होने पर संबंधित थाना या सरकारी कार्यालय को आपकी शिकायत भेजी जाती है। / Kunal Mahato's helpline team. When needed, your complaint is shared with the police station or government office concerned. WhatsApp messages pass through Meta (WhatsApp). Data is stored on secure servers (Render, Singapore).</p>
 
       <h2>कितने समय तक / How long</h2>
       <p>शिकायत बंद होने के बाद अधिकतम 2 वर्ष, फिर हटा दी जाती है। / Up to 2 years after a complaint is closed, then deleted.</p>
