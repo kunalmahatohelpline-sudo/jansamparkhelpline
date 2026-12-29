@@ -3,11 +3,12 @@ import { getContent, img, paragraphs, SOCIAL, safeUrl } from "../lib/content.js"
 import { Landscape, SalLeaf } from "./art.js";
 import { STATEWIDE } from "../lib/directory.js";
 import { getStore } from "../lib/store.js";
-import { availablePhotos, hasPhoto } from "../lib/gallery.js";
+import { availablePhotos, hasPhoto, kunalPhotoSrc } from "../lib/gallery.js";
 import { SohraiPanel, SohraiFrieze } from "./sohrai.js";
 
 export default async function Home() {
   const [site, k, work, social] = await Promise.all(["site", "kunal", "initiatives", "social"].map(getContent));
+  const kphoto = kunalPhotoSrc(k, img);
   const links = SOCIAL.map(([key, label, icon]) => [safeUrl(social[key]), label, icon]).filter(([u]) => u);
   const wa = process.env.WHATSAPP_PUBLIC_NUMBER;
   const latest = (work.items || []).slice(0, 3);
@@ -90,7 +91,7 @@ export default async function Home() {
 
         <section className="feature sponsor" data-reveal>
           <SalLeaf className="sal-leaf corner" rotate={-25} />
-          <div className="feature-photo">{k.photo ? <img src={img(k.photo)} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
+          <div className="feature-photo">{kphoto ? <img src={kphoto} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
           <div>
             <p className="eyebrow">{k.role_hi} / {k.role_en}</p>
             <h2>{k.name_hi} / {k.name_en}</h2>
