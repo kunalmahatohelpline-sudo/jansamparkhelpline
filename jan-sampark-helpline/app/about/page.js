@@ -62,7 +62,7 @@ export default async function About() {
             <h2>झलकियां / Moments</h2>
             <div className="moments" data-reveal>
               {moments.map((m) => (
-                <figure key={m.src}><img src={m.src} alt={m.en} loading="lazy" /><figcaption>{m.hi}<small>{m.en}</small></figcaption></figure>
+                <figure key={m.src} className={m.wide ? "wide" : undefined}><img src={m.src} alt={m.en} loading="lazy" /><figcaption>{m.hi}<small>{m.en}</small></figcaption></figure>
               ))}
             </div>
           </>
