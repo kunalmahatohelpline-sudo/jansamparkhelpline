@@ -12,7 +12,7 @@ export default async function Suggestions({ searchParams }) {
       <section className="page-hero">
         <div className="wrap">
           <h1>सुझाव दें</h1>
-          <p className="lead">Share a suggestion with the MP's office. What should be improved in your area?</p>
+          <p className="lead">Share a suggestion with Kunal Mahato's team. What should be improved in your area?</p>
         </div>
       </section>
       <div className="wrap narrow">
