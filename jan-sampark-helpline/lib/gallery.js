@@ -18,6 +18,8 @@ export const availablePhotos = () => GALLERY.filter((g) => hasPhoto(g.src));
 // Photos of Kunal Mahato sent by his team (29 Dec 2026). Shown on the About page if the file exists.
 export const KUNAL_PORTRAIT = "/photos/kunal.jpg";
 export const KUNAL_MOMENTS = [
+  { src: "/photos/kunal-people.jpg", hi: "लोगों के बीच", en: "Among the people", wide: true },
+  { src: "/photos/kunal-cricket.jpg", hi: "खेल के मैदान पर", en: "On the cricket field" },
   { src: "/photos/kunal-child.jpg", hi: "बचपन", en: "Childhood" },
   { src: "/photos/kunal-smile.jpg", hi: "जमशेदपुर का अपना", en: "One of Jamshedpur's own" },
   { src: "/photos/kunal-temple.jpg", hi: "श्रीशैलम मल्लिकार्जुन मंदिर", en: "At Srisailam temple" },
