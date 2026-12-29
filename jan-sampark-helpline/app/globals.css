@@ -308,3 +308,4 @@ html, body { overflow-x:clip; }
 @media (max-width:520px){ .moments { grid-template-columns:1fr 1fr; } }
 .moments { grid-auto-rows:240px; } .moments figure, .moments figure.wide { aspect-ratio:auto; }
 @media (max-width:520px){ .moments { grid-auto-rows:200px; } }
+.moments { grid-auto-flow:dense; }
