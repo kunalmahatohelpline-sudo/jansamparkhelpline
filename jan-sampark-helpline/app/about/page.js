@@ -1,16 +1,19 @@
 // About Kunal Mahato. Text is edited in Admin → Page text → About Kunal.
 import { getContent, img, paragraphs, SOCIAL, safeUrl } from "../../lib/content.js";
+import { kunalPhotoSrc, kunalMoments } from "../../lib/gallery.js";
 
 export const metadata = { title: "Kunal Mahato · Jan Sampark Helpline" };
 
 export default async function About() {
   const [k, social] = await Promise.all([getContent("kunal"), getContent("social")]);
+  const photo = kunalPhotoSrc(k, img);
+  const moments = kunalMoments();
   const links = SOCIAL.map(([key, label, icon]) => [safeUrl(social[key]), label, icon]).filter(([u]) => u);
   return (
     <main>
       <section className="page-hero warm kunal-hero">
         <div className="wrap profile">
-          <div className="profile-photo">{k.photo ? <img src={img(k.photo)} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
+          <div className="profile-photo">{photo ? <img src={photo} alt={k.name_en} /> : <div className="ph">KM</div>}</div>
           <div>
             <p className="eyebrow">{k.role_hi} / {k.role_en}</p>
             <h1>{k.name_hi}</h1>
@@ -54,6 +57,16 @@ export default async function About() {
         )}
         {paragraphs(k.intro).map((p) => <p key={p} className="lead pre">{p}</p>)}
         {paragraphs(k.body).map((p) => <p key={p} className="pre">{p}</p>)}
+        {moments.length > 0 && (
+          <>
+            <h2>झलकियां / Moments</h2>
+            <div className="moments" data-reveal>
+              {moments.map((m) => (
+                <figure key={m.src}><img src={m.src} alt={m.en} loading="lazy" /><figcaption>{m.hi}<small>{m.en}</small></figcaption></figure>
+              ))}
+            </div>
+          </>
+        )}
         {k.family_note && <p className="family-note">परिवार / Family: {k.family_note}</p>}
       </div>
     </main>
