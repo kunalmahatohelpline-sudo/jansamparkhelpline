@@ -1,4 +1,4 @@
-# Go-live checklist (office account: kunalmahatohelpline@gmail.com)
+# Go-live checklist (helpline's own accounts)
 
 Do these yourself, signed in as the helpline Gmail. Never share passwords or codes in chat.
 

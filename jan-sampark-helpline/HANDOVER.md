@@ -1,8 +1,9 @@
 # Handover guide: Jan Sampark Helpline
 
-This guide is for the MP's office. Everything below is created **in the office's own name**,
-so the office owns and controls all of it. Helpers (like Harsh) can be added as team members
-and removed at any time.
+This guide is for Kunal Mahato's helpline team. The helpline is an initiative by Kunal Mahato and
+runs at https://kunalmahato.com. Every account below (GitHub, Render, Meta, the domain) is in the
+helpline's own name, so the team owns and controls all of it. Helpers, developers and reviewers
+can be added as members and removed at any time.
 
 ## The three parts
 
@@ -67,17 +68,17 @@ technical must maintain the server).
 
 ## Step by step
 
-1. **Office email**: create one email for the helpline. Use it for every account below.
+1. **Helpline email**: create one email for the helpline. Use it for every account below.
 2. **Code**: create a GitHub account, create a **private** repository, upload this folder
    (everything except `node_modules` and `.next`).
-3. **Hosting**: sign up at render.com with the office email and add a card. Click
+3. **Hosting**: sign up at render.com with the helpline email and add a card. Click
    **New > Blueprint**, pick the repository. Render creates the website and database from `render.yaml`.
    Fill in the settings it asks for (see `.env.example` for what each one means):
    - `DESK_USERS`: team logins, e.g. `kunal:a-long-password,office:another-long-password`
    - `PUBLIC_URL`: the site address Render gives you (or your domain later)
    - the WhatsApp values from step 4 (you can add them later and redeploy).
 4. **WhatsApp**:
-   1. business.facebook.com: create a Business portfolio in the office's name.
+   1. business.facebook.com: create a Business portfolio in the helpline's name.
    2. developers.facebook.com: create an app (type "Business"), add the **WhatsApp** product.
    3. WhatsApp > API Setup: add a **new SIM number not already on WhatsApp**, verify it by SMS,
       set the display name (e.g. "Jan Sampark Helpline").
@@ -112,12 +113,12 @@ All numbers are in `data/directory.json`, taken from the official East Singhbhum
 - Check `/desk` several times a day; Critical cases first (target 15 minutes).
 - Targets: Critical 15 min, High 24 h, Medium 3 days, Low 7 days.
 - Photos and voice notes open from the desk for about 30 days (Meta deletes them after); save
-  important ones to the office's own drive.
+  important ones to the helpline's own drive.
 
 ## Privacy and security
 
 Cases hold citizens' names, numbers and problems. Under India's data protection law (DPDP Act 2023)
-the office is responsible for this data.
+the helpline team is responsible for this data.
 - Give desk logins only to the team, use long passwords, remove people who leave (edit `DESK_USERS`).
 - Never share case details publicly; forward to police only what the case needs.
 - Never turn on `OTP_DEMO_MODE` on the live site.
