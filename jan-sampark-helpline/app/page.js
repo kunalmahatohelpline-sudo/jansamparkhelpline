@@ -14,7 +14,7 @@ export default async function Home() {
   const latest = (work.items || []).slice(0, 3);
   const photos = availablePhotos();
   const moments = kunalMoments();
-  const heroCut = !k.photo && hasPhoto("/photos/kunal-hero2.webp") ? "/photos/kunal-hero2.webp" : null;
+  const heroCut = !k.photo && hasPhoto("/photos/kunal-hero3.webp") ? "/photos/kunal-hero3.webp" : null;
   const heroBg = heroCut && hasPhoto("/photos/kunal-people.jpg") ? "/photos/kunal-people.jpg" : hasPhoto("/photos/kunal-hall.jpg") ? "/photos/kunal-hall.jpg" : site.hero_photo ? img(site.hero_photo) : null;
   const heroPhoto = site.hero_photo ? img(site.hero_photo) : hasPhoto("/photos/sunset-falls.jpg") ? "/photos/sunset-falls.jpg" : null;
   const showMap = hasPhoto("/photos/jharkhand-map.jpg");
