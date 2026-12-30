@@ -1,0 +1,21 @@
+# Never commit these: installed packages, build output, local settings and secrets.
+node_modules/
+.next/
+out/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secret settings (passwords, WhatsApp keys, database links) live in Render, never here.
+.env
+.env.*
+!.env.example
+
+# Exports or backups of complaints / citizens' data must never be uploaded.
+*.sql
+*.dump
+*.csv
+backups/
