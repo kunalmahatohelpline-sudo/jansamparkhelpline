@@ -14,14 +14,15 @@ export default async function Home() {
   const latest = (work.items || []).slice(0, 3);
   const photos = availablePhotos();
   const moments = kunalMoments();
-  const heroBg = hasPhoto("/photos/kunal-hall.jpg") ? "/photos/kunal-hall.jpg" : site.hero_photo ? img(site.hero_photo) : null;
+  const heroCut = !k.photo && hasPhoto("/photos/kunal-hero.webp") ? "/photos/kunal-hero.webp" : null;
+  const heroBg = heroCut && hasPhoto("/photos/kunal-people.jpg") ? "/photos/kunal-people.jpg" : hasPhoto("/photos/kunal-hall.jpg") ? "/photos/kunal-hall.jpg" : site.hero_photo ? img(site.hero_photo) : null;
   const heroPhoto = site.hero_photo ? img(site.hero_photo) : hasPhoto("/photos/sunset-falls.jpg") ? "/photos/sunset-falls.jpg" : null;
   const showMap = hasPhoto("/photos/jharkhand-map.jpg");
   let news = [];
   try { news = await getStore().listAnnouncements({ limit: 3 }); } catch {}
   return (
     <main>
-      <section className="khero" style={heroBg ? { "--khero": `url(${heroBg})` } : undefined}>
+      <section className={heroCut ? "khero grand" : "khero"} style={heroBg ? { "--khero": `url(${heroBg})` } : undefined}>
         <div className="wrap khero-inner">
           <div className="khero-text">
             <p className="khero-eyebrow">{site.title_hi} · {site.title_en}</p>
@@ -40,18 +41,23 @@ export default async function Home() {
               </p>
             )}
           </div>
-          {kphoto && (
+          {heroCut ? (
+            <figure className="khero-cut">
+              <img src={heroCut} alt={k.name_en} fetchPriority="high" />
+            </figure>
+          ) : kphoto && (
             <figure className="khero-photo">
               <img src={kphoto} alt={k.name_en} />
             </figure>
           )}
         </div>
+        {heroCut && <a className="khero-down" href="#start" aria-label="नीचे देखें / Scroll down">⌄</a>}
         <div className="khero-band">
           <div className="wrap">✨ {k.tagline_hi} · {k.tagline_en}</div>
         </div>
       </section>
 
-      <div className="wrap">
+      <div className="wrap" id="start">
         <section className="emergency">
           {STATEWIDE.slice(0, 6).map((h) => (
             <a key={h.phone + h.en} href={`tel:${h.phone}`}>
